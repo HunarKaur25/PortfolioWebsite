@@ -1,10 +1,10 @@
 /* ============================================================
-   main.js — Portfolio interactions
+   main.js — Stripe-inspired interactive portfolio
    ============================================================ */
 
 /* ---------- Theme Toggle ---------- */
 function initTheme() {
-  const toggle = document.querySelector('.nav__theme-toggle');
+  const toggle = document.getElementById('themeToggle');
   const html = document.documentElement;
 
   const saved = localStorage.getItem('theme');
@@ -48,29 +48,27 @@ function initMobileNav() {
   });
 }
 
-/* ---------- Nav Scroll Effect ---------- */
+/* ---------- Nav Scroll ---------- */
 function initNavScroll() {
-  const hero = document.querySelector('#hero');
-  const nav = document.querySelector('#nav');
-  if (!hero || !nav) return;
+  const nav = document.getElementById('nav');
+  if (!nav) return;
 
-  const navHeight = nav.offsetHeight;
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      nav.classList.toggle('nav--scrolled', !entry.isIntersecting);
-    },
-    { rootMargin: `-${navHeight}px 0px 0px 0px` }
-  );
-
-  observer.observe(hero);
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        nav.classList.toggle('nav--scrolled', window.scrollY > 50);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
 }
 
-/* ---------- Active Nav Link ---------- */
+/* ---------- Active Nav ---------- */
 function initActiveNav() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav__link');
-
   if (!sections.length || !navLinks.length) return;
 
   const observer = new IntersectionObserver(
@@ -79,10 +77,7 @@ function initActiveNav() {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach(link => {
-            link.classList.toggle(
-              'nav__link--active',
-              link.getAttribute('href') === `#${id}`
-            );
+            link.classList.toggle('nav__link--active', link.getAttribute('href') === `#${id}`);
           });
         }
       });
@@ -90,176 +85,215 @@ function initActiveNav() {
     { threshold: 0.3, rootMargin: '-64px 0px -50% 0px' }
   );
 
-  sections.forEach(section => observer.observe(section));
+  sections.forEach(s => observer.observe(s));
 }
 
-/* ---------- Scroll Reveal ---------- */
-function initScrollReveal() {
-  const reveals = document.querySelectorAll('.reveal, .reveal--left, .reveal--right');
+/* ---------- Scroll Animations ---------- */
+function initScrollAnimations() {
+  const elements = document.querySelectorAll('[data-animate]');
+  if (!elements.length) return;
 
-  if (reveals.length) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal--visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    reveals.forEach(el => revealObserver.observe(el));
-  }
-
-  // Stagger containers
-  const containers = document.querySelectorAll(
-    '.about__maxims, .projects__grid, .skills__grid, .timeline'
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.dataset.delay || '0');
+          setTimeout(() => {
+            entry.target.classList.add('animated');
+          }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
   );
 
-  if (containers.length) {
-    const staggerObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const items = entry.target.querySelectorAll('.stagger-item');
-            items.forEach((item, i) => {
-              setTimeout(() => {
-                item.classList.add('stagger-item--visible');
-              }, i * 100);
-            });
-            staggerObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    containers.forEach(el => staggerObserver.observe(el));
-  }
+  elements.forEach(el => observer.observe(el));
 }
 
-/* ---------- Hero Letter Reveal ---------- */
-function initHeroReveal() {
-  const heroName = document.querySelector('.hero__name');
-  const heroNameText = document.querySelector('.hero__name-text');
-  if (!heroName || !heroNameText) return;
+/* ---------- Terminal Typing Effect ---------- */
+function initTerminal() {
+  const textEl = document.getElementById('terminal-text');
+  const outputEl = document.getElementById('terminal-output');
+  if (!textEl || !outputEl) return;
 
-  const text = heroNameText.textContent;
-  heroNameText.style.display = 'none';
-
-  const letters = [];
-  for (let i = 0; i < text.length; i++) {
-    const span = document.createElement('span');
-    if (text[i] === ' ') {
-      span.className = 'hero__letter hero__letter--space';
-      span.innerHTML = '&nbsp;';
-    } else {
-      span.className = 'hero__letter';
-      span.textContent = text[i];
+  const commands = [
+    {
+      cmd: 'hunar --about',
+      output: [
+        '<span class="t-info">Name:</span> <span class="t-highlight">Hunar Kaur</span>',
+        '<span class="t-info">Role:</span> <span class="t-highlight">Software Engineer @ PayPal</span>',
+        '<span class="t-info">Education:</span> <span class="t-highlight">IIIT Delhi</span>',
+        '<span class="t-info">Focus:</span> <span class="t-highlight">Backend Systems, Scale, Clean Code</span>',
+        '<span class="t-success">Ready to collaborate.</span>',
+      ]
+    },
+    {
+      cmd: 'hunar --stats',
+      output: [
+        '<span class="t-info">Users served:</span>  <span class="t-highlight">50,000,000+</span>',
+        '<span class="t-info">Channels:</span>      <span class="t-highlight">Push, Email, In-App</span>',
+        '<span class="t-info">Stack:</span>         <span class="t-highlight">Java, Spring Boot, REST</span>',
+        '<span class="t-success">All systems operational.</span>',
+      ]
     }
-    span.style.transitionDelay = `${i * 50}ms`;
-    heroName.appendChild(span);
-    letters.push(span);
-  }
+  ];
 
-  setTimeout(() => {
-    letters.forEach(span => span.classList.add('hero__letter--visible'));
-  }, 200);
-}
+  let cmdIndex = 0;
 
-/* ---------- Hero Typewriter ---------- */
-function initTypewriter() {
-  const el = document.querySelector('.hero__typewriter');
-  if (!el) return;
+  function typeCommand(cmd, callback) {
+    let i = 0;
+    textEl.textContent = '';
+    outputEl.innerHTML = '';
 
-  const text = 'Software Engineer @ PayPal \u00b7 IIIT Delhi Alumna';
-  const nameText = document.querySelector('.hero__name-text');
-  const nameLen = nameText ? nameText.textContent.length : 10;
-  const startDelay = 200 + (nameLen * 50) + 400;
-
-  let i = 0;
-  setTimeout(() => {
-    function type() {
-      if (i < text.length) {
-        el.textContent += text[i];
+    function tick() {
+      if (i < cmd.length) {
+        textEl.textContent += cmd[i];
         i++;
-        setTimeout(type, 35);
+        setTimeout(tick, 40 + Math.random() * 30);
       } else {
-        const ctas = document.querySelector('.hero__ctas');
-        if (ctas) ctas.classList.add('hero__ctas--visible');
+        callback();
       }
     }
-    type();
-  }, startDelay);
-}
-
-/* ---------- Timeline Scroll Draw ---------- */
-function initTimelineDraw() {
-  const timeline = document.querySelector('.timeline');
-  const progress = document.querySelector('.timeline__progress');
-  if (!timeline || !progress) return;
-
-  function onScroll() {
-    const rect = timeline.getBoundingClientRect();
-    const viewH = window.innerHeight;
-
-    if (rect.top >= viewH) {
-      progress.style.height = '0%';
-    } else if (rect.bottom <= 0) {
-      progress.style.height = '100%';
-    } else {
-      const scrolled = viewH - rect.top;
-      const total = rect.height + viewH;
-      const pct = Math.min(Math.max((scrolled / total) * 100, 0), 100);
-      progress.style.height = `${pct}%`;
-    }
+    tick();
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  function showOutput(lines, callback) {
+    let i = 0;
+    function nextLine() {
+      if (i < lines.length) {
+        const div = document.createElement('div');
+        div.innerHTML = lines[i];
+        div.style.opacity = '0';
+        div.style.transform = 'translateX(-5px)';
+        outputEl.appendChild(div);
+
+        requestAnimationFrame(() => {
+          div.style.transition = 'opacity 0.3s, transform 0.3s';
+          div.style.opacity = '1';
+          div.style.transform = 'translateX(0)';
+        });
+
+        i++;
+        setTimeout(nextLine, 120);
+      } else {
+        callback();
+      }
+    }
+    nextLine();
+  }
+
+  function runSequence() {
+    const { cmd, output } = commands[cmdIndex % commands.length];
+    typeCommand(cmd, () => {
+      setTimeout(() => {
+        showOutput(output, () => {
+          cmdIndex++;
+          setTimeout(runSequence, 3000);
+        });
+      }, 300);
+    });
+  }
+
+  setTimeout(runSequence, 800);
 }
 
-/* ---------- Magnetic Cursor ---------- */
-function initMagneticButtons() {
-  const buttons = document.querySelectorAll('.hero__ctas .btn');
+/* ---------- Interactive Card Tilt ---------- */
+function initCardTilt() {
+  const cards = document.querySelectorAll('.project__card-inner');
 
-  buttons.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) * 0.15;
-      const dy = (e.clientY - cy) * 0.15;
-      const maxMove = 4;
-      const x = Math.max(-maxMove, Math.min(maxMove, dx));
-      const y = Math.max(-maxMove, Math.min(maxMove, dy));
-      btn.style.transform = `translate(${x}px, ${y}px)`;
+  cards.forEach(card => {
+    let tiltRaf;
+    card.addEventListener('mousemove', (e) => {
+      if (tiltRaf) return;
+      tiltRaf = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-4px) perspective(800px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
+        tiltRaf = null;
+      });
     });
 
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
+    card.addEventListener('mouseleave', () => {
+      if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = null; }
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ---------- Hero Card Parallax ---------- */
+function initHeroParallax() {
+  const card = document.querySelector('.hero__card');
+  const hero = document.querySelector('.hero');
+  if (!card || !hero) return;
+
+  let heroRaf;
+  hero.addEventListener('mousemove', (e) => {
+    if (heroRaf) return;
+    heroRaf = requestAnimationFrame(() => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x * -6}deg) rotateX(${y * 4}deg)`;
+      heroRaf = null;
+    });
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateY(-2deg) rotateX(1deg)';
+  });
+}
+
+/* ---------- Card Glow (mouse-following) ---------- */
+function initCardGlow() {
+  const cards = document.querySelectorAll('.project__card-inner, .about__card');
+
+  cards.forEach(card => {
+    let glowRaf;
+    card.addEventListener('mousemove', (e) => {
+      if (glowRaf) return;
+      glowRaf = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--glow-x', `${x}px`);
+        card.style.setProperty('--glow-y', `${y}px`);
+        glowRaf = null;
+      });
+    });
+  });
+}
+
+/* ---------- Smooth Anchor Scrolling ---------- */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const navHeight = document.querySelector('.nav').offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     });
   });
 }
 
 /* ---------- Contact Form ---------- */
 function initContactForm() {
-  const form = document.querySelector('#contactForm');
+  const form = document.getElementById('contactForm');
   if (!form) return;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Clear previous errors
     form.querySelectorAll('.contact__error').forEach(el => { el.textContent = ''; });
     form.querySelectorAll('.contact__input--invalid').forEach(el => {
       el.classList.remove('contact__input--invalid');
     });
-    const status = document.querySelector('#contactStatus');
-    if (status) {
-      status.textContent = '';
-      status.className = 'contact__status';
-    }
+    const status = document.getElementById('contactStatus');
+    if (status) { status.textContent = ''; status.className = 'contact__status'; }
 
     const name = form.querySelector('[name="name"]');
     const email = form.querySelector('[name="email"]');
@@ -272,24 +306,24 @@ function initContactForm() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!nameVal) {
-      const err = document.querySelector('#contactNameError');
+      const err = document.getElementById('contactNameError');
       if (err) err.textContent = 'Name is required';
       if (name) name.classList.add('contact__input--invalid');
       valid = false;
     }
     if (!emailVal) {
-      const err = document.querySelector('#contactEmailError');
+      const err = document.getElementById('contactEmailError');
       if (err) err.textContent = 'Email is required';
       if (email) email.classList.add('contact__input--invalid');
       valid = false;
     } else if (!emailRegex.test(emailVal)) {
-      const err = document.querySelector('#contactEmailError');
+      const err = document.getElementById('contactEmailError');
       if (err) err.textContent = 'Please enter a valid email';
       if (email) email.classList.add('contact__input--invalid');
       valid = false;
     }
     if (!messageVal) {
-      const err = document.querySelector('#contactMessageError');
+      const err = document.getElementById('contactMessageError');
       if (err) err.textContent = 'Message is required';
       if (message) message.classList.add('contact__input--invalid');
       valid = false;
@@ -300,7 +334,7 @@ function initContactForm() {
     const submitBtn = form.querySelector('[type="submit"]');
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      submitBtn.innerHTML = 'Sending... <span class="btn__arrow">&rarr;</span>';
     }
 
     try {
@@ -331,7 +365,7 @@ function initContactForm() {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
+        submitBtn.innerHTML = 'Send message <span class="btn__arrow">&rarr;</span>';
       }
     }
   });
@@ -343,10 +377,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initNavScroll();
   initActiveNav();
-  initScrollReveal();
-  initHeroReveal();
-  initTypewriter();
-  initTimelineDraw();
-  initMagneticButtons();
+  initScrollAnimations();
+  initTerminal();
+  initCardTilt();
+  initHeroParallax();
+  initSmoothScroll();
   initContactForm();
+  initCardGlow();
 });

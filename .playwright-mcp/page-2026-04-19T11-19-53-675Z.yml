@@ -1,0 +1,1272 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - navigation [ref=e6]:
+        - link "Stripe homepage" [ref=e7] [cursor=pointer]:
+          - /url: /
+          - img "Stripe logo" [ref=e8]
+        - list [ref=e11]:
+          - listitem [ref=e12]:
+            - button "Products" [ref=e13] [cursor=pointer]:
+              - text: Products
+              - img [ref=e14]
+          - listitem [ref=e17]:
+            - button "Solutions" [ref=e18] [cursor=pointer]:
+              - text: Solutions
+              - img [ref=e19]
+          - listitem [ref=e22]:
+            - button "Developers" [ref=e23] [cursor=pointer]:
+              - text: Developers
+              - img [ref=e24]
+          - listitem [ref=e27]:
+            - button "Resources" [ref=e28] [cursor=pointer]:
+              - text: Resources
+              - img [ref=e29]
+          - listitem [ref=e32]:
+            - link "Pricing" [ref=e33] [cursor=pointer]:
+              - /url: /in/pricing
+        - list [ref=e34]:
+          - listitem [ref=e35]:
+            - link "Sign in" [ref=e36] [cursor=pointer]:
+              - /url: https://dashboard.stripe.com/login
+              - img:
+                - generic:
+                  - generic:
+                    - generic: Sign in
+              - generic [ref=e37]: Sign in
+          - listitem [ref=e38]:
+            - link "Contact sales" [ref=e39] [cursor=pointer]:
+              - /url: /in/contact/sales
+              - text: Contact sales
+              - img [ref=e40]
+    - main [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - text: "Global GDP running on Stripe:"
+            - generic [ref=e47]:
+              - generic [ref=e48]:
+                - generic [ref=e49]: "1"
+                - generic [ref=e50]: .
+                - generic [ref=e51]: "6"
+                - generic [ref=e52]: "3"
+                - generic [ref=e53]: "8"
+                - generic [ref=e54]: "4"
+                - generic [ref=e55]: "2"
+                - generic [ref=e56]: "1"
+                - generic [ref=e57]: "9"
+                - generic [ref=e58]: "0"
+                - generic [ref=e59]: "%"
+              - generic [ref=e60]:
+                - generic [ref=e61]: "1"
+                - generic [ref=e62]: .
+                - generic [ref=e63]: "6"
+                - generic [ref=e64]: "3"
+                - generic [ref=e65]: "8"
+                - generic [ref=e66]: "4"
+                - generic [ref=e67]: "2"
+                - generic [ref=e68]: "1"
+                - generic [ref=e69]: "9"
+                - generic [ref=e70]: "0"
+                - generic [ref=e71]: "%"
+          - heading "Financial infrastructure to grow your revenue. Accept payments, offer financial services and implement custom revenue models – from your first transaction to your billionth." [level=1] [ref=e72]:
+            - emphasis [ref=e73]: Financial infrastructure to grow your revenue.
+            - text: Accept payments, offer financial services and implement custom revenue models – from your first transaction to your billionth.
+          - heading [level=1] [ref=e74]:
+            - emphasis [ref=e75]: Financial infrastructure to grow your revenue.
+            - text: Accept payments, offer financial services and implement custom revenue models – from your first transaction to your billionth.
+          - link "Request an invite" [ref=e77] [cursor=pointer]:
+            - /url: /in/contact/sales
+            - text: Request an invite
+            - img [ref=e78]
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img
+        - list [ref=e83]:
+          - listitem [ref=e84]:
+            - link "OpenAI" [ref=e85] [cursor=pointer]:
+              - /url: /in/newsroom/news/stripe-openai-instant-checkout
+              - img "OpenAI" [ref=e87]
+          - listitem [ref=e90]:
+            - link "Amazon" [ref=e91] [cursor=pointer]:
+              - /url: /in/customers/amazon
+              - img "Amazon" [ref=e93]
+          - listitem [ref=e98]:
+            - link "Nvidia" [ref=e99] [cursor=pointer]:
+              - /url: /in/newsroom/news/nvidia-collaboration-with-stripe
+              - img "Nvidia" [ref=e101]
+          - listitem [ref=e108]:
+            - link "Ford" [ref=e109] [cursor=pointer]:
+              - /url: /in/newsroom/news/stripe-ford-agreement
+              - img "Ford" [ref=e111]
+          - listitem [ref=e117]:
+            - img "Coinbase" [ref=e119]
+          - listitem [ref=e122]:
+            - link "Google" [ref=e123] [cursor=pointer]:
+              - /url: /in/newsroom/news/google-and-stripe
+              - img "Google" [ref=e125]
+          - listitem [ref=e132]:
+            - link "Shopify" [ref=e133] [cursor=pointer]:
+              - /url: /in/customers/shopify
+              - img "Shopify" [ref=e135]
+          - listitem [ref=e141]:
+            - link "Mindbody" [ref=e142] [cursor=pointer]:
+              - /url: /in/customers/mindbody
+              - img "Mindbody" [ref=e144]
+          - listitem [ref=e147]:
+            - img "MetLife" [ref=e149]
+          - listitem [ref=e155]:
+            - link "Ramp" [ref=e156] [cursor=pointer]:
+              - /url: /in/customers/ramp
+              - img "Ramp" [ref=e158]
+          - listitem [ref=e162]:
+            - img "Marriott" [ref=e164]
+          - listitem [ref=e168]:
+            - link "Figma" [ref=e169] [cursor=pointer]:
+              - /url: /in/customers/figma
+              - img "Figma" [ref=e171]
+          - listitem [ref=e174]:
+            - link "WooCommerce" [ref=e175] [cursor=pointer]:
+              - /url: /in/customers/woo
+              - img "WooCommerce" [ref=e177]
+          - listitem [ref=e180]:
+            - img "Vercel" [ref=e182]
+          - listitem [ref=e185]:
+            - link "Uber" [ref=e186] [cursor=pointer]:
+              - /url: /in/newsroom/news/stripe-and-uber
+              - img "Uber" [ref=e188]
+          - listitem [ref=e191]:
+            - link "Anthropic" [ref=e192] [cursor=pointer]:
+              - /url: /in/customers/anthropic
+              - img "Anthropic" [ref=e194]
+          - listitem [ref=e202]:
+            - link "Lightspeed" [ref=e203] [cursor=pointer]:
+              - /url: /in/customers/lightspeed-terminal
+              - img "Lightspeed" [ref=e205]
+          - listitem [ref=e209]:
+            - link "Cursor" [ref=e210] [cursor=pointer]:
+              - /url: /in/customers/cursor
+              - img "Cursor" [ref=e212]
+          - listitem [ref=e220]:
+            - link "OpenAI" [ref=e221] [cursor=pointer]:
+              - /url: /in/newsroom/news/stripe-openai-instant-checkout
+              - img "OpenAI" [ref=e223]
+          - listitem [ref=e226]:
+            - link "Amazon" [ref=e227] [cursor=pointer]:
+              - /url: /in/customers/amazon
+              - img "Amazon" [ref=e229]
+          - listitem [ref=e234]:
+            - link "Nvidia" [ref=e235] [cursor=pointer]:
+              - /url: /in/newsroom/news/nvidia-collaboration-with-stripe
+              - img "Nvidia" [ref=e237]
+          - listitem [ref=e244]:
+            - link "Ford" [ref=e245] [cursor=pointer]:
+              - /url: /in/newsroom/news/stripe-ford-agreement
+              - img "Ford" [ref=e247]
+          - listitem [ref=e253]:
+            - img "Coinbase" [ref=e255]
+          - listitem [ref=e258]:
+            - link "Google" [ref=e259] [cursor=pointer]:
+              - /url: /in/newsroom/news/google-and-stripe
+              - img "Google" [ref=e261]
+          - listitem [ref=e268]:
+            - link "Shopify" [ref=e269] [cursor=pointer]:
+              - /url: /in/customers/shopify
+              - img "Shopify" [ref=e271]
+          - listitem [ref=e277]:
+            - link "Mindbody" [ref=e278] [cursor=pointer]:
+              - /url: /in/customers/mindbody
+              - img "Mindbody" [ref=e280]
+          - listitem [ref=e283]:
+            - img "MetLife" [ref=e285]
+          - listitem [ref=e291]:
+            - link "Ramp" [ref=e292] [cursor=pointer]:
+              - /url: /in/customers/ramp
+              - img "Ramp" [ref=e294]
+          - listitem [ref=e298]:
+            - img "Marriott" [ref=e300]
+          - listitem [ref=e304]:
+            - link "Figma" [ref=e305] [cursor=pointer]:
+              - /url: /in/customers/figma
+              - img "Figma" [ref=e307]
+          - listitem [ref=e310]:
+            - link "WooCommerce" [ref=e311] [cursor=pointer]:
+              - /url: /in/customers/woo
+              - img "WooCommerce" [ref=e313]
+          - listitem [ref=e316]:
+            - img "Vercel" [ref=e318]
+          - listitem [ref=e321]:
+            - link "Uber" [ref=e322] [cursor=pointer]:
+              - /url: /in/newsroom/news/stripe-and-uber
+              - img "Uber" [ref=e324]
+          - listitem [ref=e327]:
+            - link "Anthropic" [ref=e328] [cursor=pointer]:
+              - /url: /in/customers/anthropic
+              - img "Anthropic" [ref=e330]
+          - listitem [ref=e338]:
+            - link "Lightspeed" [ref=e339] [cursor=pointer]:
+              - /url: /in/customers/lightspeed-terminal
+              - img "Lightspeed" [ref=e341]
+          - listitem [ref=e345]:
+            - link "Cursor" [ref=e346] [cursor=pointer]:
+              - /url: /in/customers/cursor
+              - img "Cursor" [ref=e348]
+      - generic [ref=e358]:
+        - generic [ref=e359]:
+          - heading "Flexible solutions for every business model." [level=2] [ref=e360]
+          - paragraph [ref=e361]: Grow your business with a comprehensive set of payments and financial tools⁠ – designed to work individually or together.
+        - generic [ref=e364]:
+          - button "Accept and optimise payments globally – online and in person" [ref=e365] [cursor=pointer]:
+            - generic:
+              - generic:
+                - img
+            - generic:
+              - heading "Accept and optimise payments globally – online and in person" [level=3]
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - img "Mobile payment terminal with instructions to tap, insert, or swipe to pay.":
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - img
+                                - generic:
+                                  - generic:
+                                    - generic: Pay Roastery
+                                    - generic: Cartsy bezahlen
+                                    - generic: Showflix に支払う
+                                    - generic: Pay Roastery
+                                - generic:
+                                  - generic:
+                                    - generic: US$5.46
+                                    - generic: €26.89
+                                    - generic: JP¥5,000.00
+                                    - generic: US$5.46
+                                - generic:
+                                  - generic:
+                                    - generic: Tap, insert or swipe to pay
+                                    - generic: Zum Bezahlen Karte auflegen, einführen oder durchziehen
+                                    - generic: タップ、挿入、またはスワイプして支払う
+                                    - generic: Tap, insert or swipe to pay
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic: Mocha Latte
+                                        - generic: US$5.50
+                                      - generic:
+                                        - generic: Loyalty (10% off)
+                                        - generic: "-US$0.55"
+                                      - generic:
+                                        - generic: Tax
+                                        - generic: US$0.51
+                                      - generic:
+                                        - generic: Total
+                                        - generic: US$5.46
+                                    - generic:
+                                      - generic:
+                                        - generic: Deluxe-Hemd
+                                        - generic: €22.60
+                                      - generic:
+                                        - generic: VAT
+                                        - generic: €4.29
+                                      - generic:
+                                        - generic: Summe
+                                        - generic: €26.89
+                                    - generic:
+                                      - generic:
+                                        - generic: ギフトカード
+                                        - generic: JP¥5,000.00
+                                      - generic:
+                                        - generic: 合計
+                                        - generic: JP¥5,000.00
+                                    - generic:
+                                      - generic:
+                                        - generic: Mocha Latte
+                                        - generic: US$5.50
+                                      - generic:
+                                        - generic: Loyalty (10% off)
+                                        - generic: "-US$0.55"
+                                      - generic:
+                                        - generic: Tax
+                                        - generic: US$0.51
+                                      - generic:
+                                        - generic: Total
+                                        - generic: US$5.46
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic: Continue
+                                      - generic: Weiter
+                                      - generic: 続行
+                                      - generic: Continue
+                        - generic:
+                          - img "E-commerce checkout screen showing a variety of payment options.":
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - img
+                                      - generic:
+                                        - generic:
+                                          - img
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic: roastery.com/checkout
+                                                - generic: cartsy.com/checkout
+                                                - generic: showflixapp.com/checkout
+                                                - generic: roastery.com/checkout
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - img
+                                          - generic:
+                                            - img
+                                          - generic:
+                                            - img
+                                          - generic:
+                                            - img
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic: Email
+                                            - generic: E-Mail
+                                            - generic: メールアドレス
+                                            - generic: Email
+                                        - generic:
+                                          - generic:
+                                            - generic: jane.diaz@stripe.com
+                                            - generic: damian.michelfelder@example.com
+                                            - generic: taro.yamada@example.com
+                                            - generic: jane.diaz@stripe.com
+                                        - generic:
+                                          - generic:
+                                            - img
+                                          - generic:
+                                            - img
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic: or
+                                              - generic: oder
+                                              - generic: または
+                                              - generic: or
+                                        - generic:
+                                          - generic:
+                                            - generic: Payment method
+                                            - generic: Zahlungsmethode
+                                            - generic: 支払い方法
+                                            - generic: Payment method
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - img
+                                              - img
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - img
+                                                - generic:
+                                                  - img
+                                                - generic:
+                                                  - img
+                                            - generic:
+                                              - generic:
+                                                - generic: Card
+                                                - generic: Karte
+                                                - generic: カード
+                                                - generic: Card
+                                            - generic:
+                                              - generic: カード番号
+                                              - generic: 有効期限
+                                              - generic:
+                                                - text: セキュリティコード
+                                                - img
+                                          - generic:
+                                            - generic:
+                                              - img
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: Klarna
+                                            - generic: Zahlen Sie jetzt oder in 4 zinsfreien Raten zu je €50.28.
+                                          - generic:
+                                            - generic:
+                                              - img
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: Affirm
+                                            - generic: Pay now or in 4 interest-free payments of US$40.73.
+                                          - generic:
+                                            - generic:
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: Cash App
+                                          - generic:
+                                            - generic:
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: Cryptocurrency
+                                          - generic:
+                                            - generic:
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: PayPay
+                                          - generic:
+                                            - generic:
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: FamilyMart
+                                          - generic:
+                                            - generic:
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: Rechnung
+                                          - generic:
+                                            - generic:
+                                              - img
+                                            - generic:
+                                              - img
+                                            - generic: US bank account
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic: Continue
+                                              - generic: Weiter
+                                              - generic: 続行
+                                              - generic: Continue
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic: Order summary
+                                            - generic: Zusammenfassung der Bestellung
+                                            - generic: 注文概要
+                                            - generic: Order summary
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic: Electric Kettle with Temperature Control
+                                                - generic: US$150.00
+                                            - generic:
+                                              - generic:
+                                                - generic: Unverzichtbarer Hoodie
+                                                - generic: Marineblau
+                                                - generic: Mittel
+                                                - generic: €41.70
+                                            - generic:
+                                              - generic:
+                                                - generic: ストリーミング月次サブスクリプション
+                                                - generic: JP¥1,886.00
+                                            - generic:
+                                              - generic:
+                                                - generic: Electric Kettle with Temperature Control
+                                                - generic: US$150.00
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic: Subtotal
+                                                - generic: Zwischensumme
+                                                - generic: 小計
+                                                - generic: Subtotal
+                                            - generic:
+                                              - generic:
+                                                - generic: US$150.00
+                                                - generic: €41.70
+                                                - generic: JP¥1,886.00
+                                                - generic: US$150.00
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic: Tax
+                                                - generic: VAT
+                                                - generic: JCT
+                                                - generic: Tax
+                                            - generic:
+                                              - generic:
+                                                - generic: US$15.38
+                                                - generic: €7.92
+                                                - generic: JP¥189.00
+                                                - generic: US$15.38
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic: Delivery
+                                                - generic: Versand
+                                                - generic: 消費税
+                                                - generic: Delivery
+                                            - generic: Free
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic: Total
+                                                - generic: Summe
+                                                - generic: 合計
+                                                - generic: Total
+                                            - generic:
+                                              - generic:
+                                                - generic: US$165.38
+                                                - generic: €49.62
+                                                - generic: JP¥2,075.00
+                                                - generic: US$165.38
+          - button "Enable any billing model" [ref=e366] [cursor=pointer]:
+            - generic:
+              - generic:
+                - img
+            - generic:
+              - heading "Enable any billing model" [level=3]
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Usage-based billing panel for a Pro plan showing a token cost and usage meter, and a bar chart with the number of tokens used over the last 30 days.":
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - img
+                                - generic:
+                                  - generic: Pro Plan
+                                  - generic: Billed monthly
+                              - generic:
+                                - generic: Tokens
+                                - generic: ₹0.80 per 1,000 units
+                              - generic:
+                                - generic:
+                                  - img
+                                  - generic: Usage meter
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic: Tokens used in the last 30 days
+                              - generic: 1,500,000,000
+          - button "Monetise through agentic commerce" [ref=e367] [cursor=pointer]:
+            - generic:
+              - generic:
+                - img
+            - generic:
+              - heading "Monetise through agentic commerce" [level=3]
+          - button "Create a card issuing programme" [ref=e368] [cursor=pointer]:
+            - generic:
+              - generic:
+                - img
+            - generic:
+              - heading "Create a card issuing programme" [level=3]
+          - button "Access borderless money movement with stablecoins and crypto" [ref=e369] [cursor=pointer]:
+            - generic:
+              - generic:
+                - img
+            - generic:
+              - heading "Access borderless money movement with stablecoins and crypto" [level=3]
+          - button "Embed payments in your platform" [ref=e370] [cursor=pointer]:
+            - generic:
+              - generic:
+                - img
+            - generic:
+              - heading "Embed payments in your platform" [level=3]
+      - generic [ref=e375]:
+        - generic [ref=e376]:
+          - generic [ref=e377]: The internet economy conference
+          - link "Join us at Sessions" [ref=e378] [cursor=pointer]:
+            - /url: https://stripesessions.com/
+            - text: Join us at Sessions
+            - img [ref=e379]
+        - img "Stripe Sessions logo" [ref=e382]
+        - generic [ref=e387]:
+          - paragraph [ref=e388]: 29–30 April
+          - paragraph [ref=e389]: "2026"
+        - generic [ref=e390]:
+          - paragraph [ref=e391]: Moscone West,
+          - paragraph [ref=e392]: San Francisco
+      - generic [ref=e395]:
+        - heading "The backbone of global commerce" [level=2] [ref=e396]
+        - generic [ref=e397]:
+          - generic [ref=e398] [cursor=pointer]:
+            - button "135+" [ref=e399]:
+              - paragraph [ref=e400]: 135+
+            - generic [ref=e401]: currencies and payment methods supported
+          - generic [ref=e402] [cursor=pointer]:
+            - button "US$1.9tn" [ref=e403]:
+              - paragraph [ref=e404]: US$1.9tn
+            - generic [ref=e405]: in payments volume processed in 2025
+          - generic [ref=e406] [cursor=pointer]:
+            - button "99.999%" [ref=e407]:
+              - paragraph [ref=e408]: 99.999%
+            - generic [ref=e409]:
+              - link "historical uptime":
+                - /url: https://status.stripe.com
+              - text: for Stripe services
+          - generic [ref=e410] [cursor=pointer]:
+            - button "200M+" [ref=e411]:
+              - paragraph [ref=e412]: 200M+
+            - generic [ref=e413]: active subscriptions managed on Stripe Billing
+      - generic [ref=e424]:
+        - generic [ref=e425]:
+          - heading "Powering businesses of all sizes." [level=2] [ref=e426]
+          - paragraph [ref=e427]: Run your business on a reliable platform that adapts to your needs.
+        - generic [ref=e429]:
+          - generic [ref=e430]:
+            - generic [ref=e431]:
+              - generic [ref=e432]:
+                - heading "Transform your enterprise with agile financial infrastructure" [level=3] [ref=e433]
+                - link "Stripe for enterprises" [ref=e435] [cursor=pointer]:
+                  - /url: /in/enterprise
+                  - text: Stripe for enterprises
+                  - img [ref=e436]
+              - paragraph [ref=e438]: 50% of Fortune 100 companies have used Stripe to grow their businesses – from expanding internationally to reimagining the customer experience.
+            - generic [ref=e439]:
+              - generic [ref=e440]:
+                - generic [ref=e441]:
+                  - img [ref=e443]
+                  - button "Hertz unifies commerce with Stripe." [expanded] [ref=e447] [cursor=pointer]:
+                    - heading "Hertz unifies commerce with Stripe." [level=3] [ref=e448]
+                  - link "Read Hertz's story" [ref=e450] [cursor=pointer]:
+                    - /url: /in/customers/hertz
+                    - generic [ref=e451]:
+                      - generic [ref=e452]:
+                        - generic [ref=e453]: Read the story
+                        - img [ref=e454]
+                      - img [ref=e457]
+                - region "Hertz unifies commerce with Stripe." [ref=e459]:
+                  - img "Aerial view of a street intersection where the crosswalks form a slanted parallelogram, imitating the Stripe logo." [ref=e462]
+                  - generic [ref=e463]:
+                    - generic [ref=e465]:
+                      - paragraph [ref=e466]: "160"
+                      - text: countries
+                    - generic [ref=e468]:
+                      - paragraph [ref=e469]: 11K+
+                      - text: locations globally
+                    - generic [ref=e471]:
+                      - paragraph [ref=e472]: Products used
+                      - text: Payments, Terminal, Connect, Radar and Stripe Sigma
+              - generic [ref=e474] [cursor=pointer]:
+                - img [ref=e476]
+                - button "URBN consolidates $5 billion in online and in-store revenue onto Stripe." [ref=e479]:
+                  - heading "URBN consolidates $5 billion in online and in-store revenue onto Stripe." [level=3] [ref=e480]
+                - link "Read URBN's story" [ref=e482]:
+                  - /url: /in/customers/urbn
+                  - generic [ref=e483]:
+                    - generic [ref=e484]:
+                      - generic [ref=e485]: Read the story
+                      - img [ref=e486]
+                    - img [ref=e489]
+              - generic [ref=e492] [cursor=pointer]:
+                - img [ref=e494]
+                - button "Instacart powers online grocery delivery with Stripe." [ref=e498]:
+                  - heading "Instacart powers online grocery delivery with Stripe." [level=3] [ref=e499]
+                - link "Read Instacart's story" [ref=e501]:
+                  - /url: /in/customers/instacart
+                  - generic [ref=e502]:
+                    - generic [ref=e503]:
+                      - generic [ref=e504]: Read the story
+                      - img [ref=e505]
+                    - img [ref=e508]
+              - generic [ref=e511] [cursor=pointer]:
+                - img [ref=e513]
+                - button "Le Monde improves local and international payments with Stripe." [ref=e519]:
+                  - heading "Le Monde improves local and international payments with Stripe." [level=3] [ref=e520]
+                - link "Read LeMonde's story" [ref=e522]:
+                  - /url: /in/customers/le-monde
+                  - generic [ref=e523]:
+                    - generic [ref=e524]:
+                      - generic [ref=e525]: Read the story
+                      - img [ref=e526]
+                    - img [ref=e529]
+            - generic [ref=e531]:
+              - generic [ref=e532]: Realise value faster with dedicated experts
+              - generic [ref=e533]:
+                - generic [ref=e534]:
+                  - img [ref=e536]
+                  - generic [ref=e538]:
+                    - heading "Professional services." [level=4] [ref=e539]
+                    - paragraph [ref=e540]: Get tailored guidance from Stripe on implementation, complex integrations, or major migrations.
+                  - link "View services" [ref=e542] [cursor=pointer]:
+                    - /url: /in/professional-services
+                    - text: View services
+                    - img [ref=e544]
+                - generic [ref=e546]:
+                  - img [ref=e548]
+                  - generic [ref=e553]:
+                    - heading "Stripe-certified experts." [level=4] [ref=e554]
+                    - paragraph [ref=e555]: Work with a Stripe consulting partner that can integrate and deploy Stripe solutions on your behalf.
+                  - link "View partners" [ref=e557] [cursor=pointer]:
+                    - /url: /in/partners
+                    - text: View partners
+                    - img [ref=e559]
+                - generic [ref=e561]:
+                  - img [ref=e563]
+                  - generic [ref=e565]:
+                    - heading "Support plans." [level=4] [ref=e566]
+                    - paragraph [ref=e567]: Receive ongoing assistance and day-to-day support for technical questions with tiered plans based on your needs.
+                  - link "View plans" [ref=e569] [cursor=pointer]:
+                    - /url: /in/support-plans
+                    - text: View plans
+                    - img [ref=e571]
+          - generic [ref=e573]:
+            - generic [ref=e574]:
+              - generic [ref=e575]:
+                - heading "Build a foundation for your startup that enables faster growth" [level=3] [ref=e576]
+                - link "Stripe for startups" [ref=e578] [cursor=pointer]:
+                  - /url: /in/startups
+                  - text: Stripe for startups
+                  - img [ref=e579]
+              - paragraph [ref=e581]: From stablecoin pioneers to 78% of the Forbes AI 50, Stripe helps startups build what's next on easy-to-integrate financial infrastructure.
+            - region "Customer stories" [ref=e582]:
+              - group [ref=e583]:
+                - button "Previous customer story" [disabled] [ref=e584]:
+                  - img [ref=e585]
+                - button "Next customer story" [ref=e587] [cursor=pointer]:
+                  - img [ref=e588]
+              - list [ref=e591]:
+                - listitem:
+                  - link "Lovable logo Lovable grows into a vibe-coding juggernaut with Stripe. Read Lovable's story" [ref=e593] [cursor=pointer]:
+                    - /url: /in/customers/lovable
+                    - generic:
+                      - img "Lovable logo"
+                    - heading "Lovable grows into a vibe-coding juggernaut with Stripe." [level=4] [ref=e595]
+                    - generic [ref=e596]:
+                      - text: Read Lovable's story
+                      - img [ref=e598]
+                - listitem:
+                  - link "Runway logo Runway protects developer time with no-code solutions from Stripe. Read Runway's story" [ref=e601] [cursor=pointer]:
+                    - /url: /in/customers/runway
+                    - generic:
+                      - img "Runway logo"
+                    - heading "Runway protects developer time with no-code solutions from Stripe." [level=4] [ref=e603]
+                    - generic [ref=e604]:
+                      - text: Read Runway's story
+                      - img [ref=e606]
+                - listitem:
+                  - link "Supabase logo Supabase delivers its backend-as-a-service to 150 countries with Stripe. Read Supabase's story" [ref=e609] [cursor=pointer]:
+                    - /url: /in/customers/supabase
+                    - generic:
+                      - img "Supabase logo"
+                    - heading "Supabase delivers its backend-as-a-service to 150 countries with Stripe." [level=4] [ref=e611]
+                    - generic [ref=e612]:
+                      - text: Read Supabase's story
+                      - img [ref=e614]
+                - listitem:
+                  - link "Linear logo Linear partners with Stripe to handle billing and payments. Read Linear's story" [ref=e617] [cursor=pointer]:
+                    - /url: /in/customers/linear
+                    - generic:
+                      - img "Linear logo"
+                    - heading "Linear partners with Stripe to handle billing and payments." [level=4] [ref=e619]
+                    - generic [ref=e620]:
+                      - text: Read Linear's story
+                      - img [ref=e622]
+                - listitem:
+                  - link "ElevenLabs logo ElevenLabs grows into a US$3bn AI audio leader with Stripe. Watch the video" [ref=e625] [cursor=pointer]:
+                    - /url: /in/customers/elevenlabs
+                    - generic:
+                      - img "ElevenLabs logo"
+                    - heading "ElevenLabs grows into a US$3bn AI audio leader with Stripe." [level=4] [ref=e627]
+                    - generic [ref=e628]:
+                      - text: Watch the video
+                      - img [ref=e630]
+                - listitem:
+                  - link "Browserbase logo Browserbase offers usage-based billing for an AI agent browser with Stripe. Read Browserbase's story" [ref=e633] [cursor=pointer]:
+                    - /url: /in/customers/browserbase
+                    - generic:
+                      - img "Browserbase logo"
+                    - heading "Browserbase offers usage-based billing for an AI agent browser with Stripe." [level=4] [ref=e635]
+                    - generic [ref=e636]:
+                      - text: Read Browserbase's story
+                      - img [ref=e638]
+                - listitem:
+                  - link "Decagon logo Decagon decreases support costs by 65% with Stripe-integrated agents. Read Decagon's story" [ref=e641] [cursor=pointer]:
+                    - /url: /in/customers/decagon
+                    - generic:
+                      - img "Decagon logo"
+                    - heading "Decagon decreases support costs by 65% with Stripe-integrated agents." [level=4] [ref=e643]
+                    - generic [ref=e644]:
+                      - text: Read Decagon's story
+                      - img [ref=e646]
+            - generic [ref=e648]:
+              - link "Stripe Startups programme. Access financial benefits, a focused community, and expert resources to help you grow your business. Apply now" [ref=e649] [cursor=pointer]:
+                - /url: /in/startups#application
+                - generic [ref=e651]:
+                  - generic [ref=e652]:
+                    - heading "Stripe Startups programme." [level=4] [ref=e653]
+                    - paragraph [ref=e654]: Access financial benefits, a focused community, and expert resources to help you grow your business.
+                  - generic [ref=e655]:
+                    - text: Apply now
+                    - img [ref=e657]
+              - link "Stripe Atlas. Incorporate and get everything you need to fundraise, bank, and accept payments in two business days. Start your company" [ref=e660] [cursor=pointer]:
+                - /url: /in/atlas
+                - generic [ref=e661]:
+                  - generic [ref=e662]:
+                    - generic [ref=e663]:
+                      - heading "Stripe Atlas." [level=4] [ref=e664]
+                      - paragraph [ref=e665]: Incorporate and get everything you need to fundraise, bank, and accept payments in two business days.
+                    - generic [ref=e666]:
+                      - text: Start your company
+                      - img [ref=e668]
+                  - generic [ref=e670]:
+                    - generic:
+                      - img
+          - generic [ref=e671]:
+            - generic [ref=e672]:
+              - generic [ref=e673]:
+                - heading "Make your SaaS platform a complete financial operating system" [level=3] [ref=e674]
+                - link "Stripe for platforms" [ref=e676] [cursor=pointer]:
+                  - /url: /in/use-cases/platforms
+                  - text: Stripe for platforms
+                  - img [ref=e677]
+              - paragraph [ref=e679]: From the Fortune 100 to the Forbes Cloud 100, vertical SaaS platforms use Stripe to expand their product offerings with embedded payments and financial services.
+            - generic [ref=e684]:
+              - generic [ref=e685]:
+                - img [ref=e687]
+                - generic [ref=e689]:
+                  - heading "Get to market faster." [level=4] [ref=e690]
+                  - paragraph [ref=e691]: Launch and scale payments products with lower operational overhead using embedded components and no-code tools.
+                - link "Read the guide" [ref=e693] [cursor=pointer]:
+                  - /url: /in/guides/best-practices-for-launching-and-scaling-platform-payments
+                  - text: Read the guide
+                  - img [ref=e695]
+              - generic [ref=e697]:
+                - img [ref=e699]
+                - generic [ref=e701]:
+                  - heading "Grow new lines of revenue." [level=4] [ref=e702]
+                  - paragraph [ref=e703]: Monetise platform transactions – including payments, card interchange and financing fees.
+                - link "Read the guide" [ref=e705] [cursor=pointer]:
+                  - /url: /in/guides/introduction-to-monetizing-payments
+                  - text: Read the guide
+                  - img [ref=e707]
+              - generic [ref=e709]:
+                - img [ref=e711]
+                - generic [ref=e713]:
+                  - heading "Manage platform risk." [level=4] [ref=e714]
+                  - paragraph [ref=e715]: Stay ahead of global regulations with tools for compliance, credit risk, fraud prevention and account security.
+                - link "Read the guide" [ref=e717] [cursor=pointer]:
+                  - /url: /in/guides/introduction-to-risk-management
+                  - text: Read the guide
+                  - img [ref=e719]
+            - generic [ref=e721]:
+              - generic [ref=e723]:
+                - generic [ref=e724]:
+                  - img [ref=e726]
+                  - generic [ref=e729]: With Stripe, we have a global technology partner to help our customers – from Canadian yoga studios to British boxing classes – keep growing and evolving in a new wellness world.
+                  - generic [ref=e730]: Kurtis Moyer, Lead Product Manager of Payments, Mindbody
+                  - link "Read the story" [ref=e731] [cursor=pointer]:
+                    - /url: /in/customers/mindbody
+                    - text: Read the story
+                    - img [ref=e733]
+                - generic [ref=e735]:
+                  - img [ref=e737]
+                  - generic [ref=e740]: Without Stripe, it would have taken significant time and engineering effort to offer these resources to our customers. The financial infrastructure Stripe offers is incredibly valuable to Jobber, and we look forward to seeing what comes next.
+                  - generic [ref=e741]: Laura Collinson, Director of Fintech, Jobber
+                  - link "Read the story" [ref=e742] [cursor=pointer]:
+                    - /url: /in/customers/jobber
+                    - text: Read the story
+                    - img [ref=e744]
+                - generic [ref=e746]:
+                  - img [ref=e748]
+                  - generic [ref=e752]: Stripe makes the subscriptions and payment piece really easy for everyone involved. And that helps us make it easy for writers and other creators to do the work they want to do on Substack and get paid for it.
+                  - generic [ref=e753]: Seth McMillan, Engineering Manager, Substack
+                  - link "Read the story" [ref=e754] [cursor=pointer]:
+                    - /url: /in/customers/substack
+                    - text: Read the story
+                    - img [ref=e756]
+                - generic [ref=e758]:
+                  - img [ref=e760]
+                  - generic [ref=e764]: Stripe offers an enterprise-grade infrastructure that puts our customers on the cutting edge of modern payments technology. The combination of Terminal and Connect is a powerful integrated solution.
+                  - generic [ref=e765]: Dax Dasilva, Founder and CEO, Lightspeed
+                  - link "Read the story" [ref=e766] [cursor=pointer]:
+                    - /url: /in/customers/lightspeed-terminal
+                    - text: Read the story
+                    - img [ref=e768]
+              - generic [ref=e774]:
+                - button "Show testimonial from Mindbody" [ref=e775]:
+                  - img [ref=e777]
+                - button "Show testimonial from Jobber" [ref=e780] [cursor=pointer]:
+                  - img [ref=e782]
+                - button "Show testimonial from Substack" [ref=e785] [cursor=pointer]:
+                  - img [ref=e787]
+                - button "Show testimonial from Lightspeed" [ref=e791] [cursor=pointer]:
+                  - img [ref=e793]
+      - generic [ref=e798]:
+        - generic [ref=e799]:
+          - generic [ref=e800]:
+            - heading "Reliable, extensible infrastructure for every stack." [level=2] [ref=e801]
+            - paragraph [ref=e802]: Adapt Stripe to your business needs with flexible integration options.
+          - generic [ref=e803]:
+            - link "View developer docs" [ref=e804] [cursor=pointer]:
+              - /url: https://docs.stripe.com/development
+              - text: View developer docs
+              - img [ref=e805]
+            - link "View Stripe's GitHub" [ref=e807] [cursor=pointer]:
+              - /url: https://github.com/stripe
+        - generic [ref=e809]:
+          - generic [ref=e811]:
+            - heading "Connect to existing systems." [level=3] [ref=e812]
+            - paragraph [ref=e813]: Orchestrate payments across multiple processors, build custom workflows, and connect to third parties using APIs, partner apps or pre-built integrations.
+          - generic [ref=e815]:
+            - generic [ref=e816]:
+              - heading "Scale with confidence." [level=3] [ref=e817]
+              - paragraph [ref=e818]: Handle thousands of transactions per second with consistent speed and reliability, even during peak traffic periods.
+            - generic [ref=e819]:
+              - generic [ref=e820]:
+                - heading "500M+" [level=4] [ref=e821]
+                - paragraph [ref=e822]: API requests per day
+              - generic [ref=e823]:
+                - heading "10K+" [level=4] [ref=e824]
+                - paragraph [ref=e825]: API requests per second
+              - generic [ref=e826]:
+                - heading "150K+" [level=4] [ref=e827]
+                - paragraph [ref=e828]: transactions per minute
+          - generic [ref=e829]:
+            - generic [ref=e830]:
+              - heading "Choose an integration path." [level=3] [ref=e831]
+              - paragraph [ref=e832]: With AI-powered support, rich documentation, and built-in debugging tools, you can quickly get started with the best option for your business.
+            - generic [ref=e833]:
+              - generic [ref=e834]:
+                - generic [ref=e837]:
+                  - heading "Don't code?" [level=4] [ref=e838]
+                  - paragraph [ref=e839]: Set up billing, take in-person payments, or share a payment link – right from the Stripe Dashboard, no code required.
+                - link "Explore no-code" [ref=e841] [cursor=pointer]:
+                  - /url: https://docs.stripe.com/no-code
+                  - text: Explore no-code
+                  - img [ref=e843]
+              - generic [ref=e845]:
+                - generic [ref=e848]:
+                  - heading "Use a pre-integrated platform." [level=4] [ref=e849]
+                  - paragraph [ref=e850]: Browse our directory of platforms that integrate Stripe with website-building tools.
+                - link "See directory" [ref=e852] [cursor=pointer]:
+                  - /url: https://marketplace.stripe.com/
+                  - text: See directory
+                  - img [ref=e854]
+              - generic [ref=e856]:
+                - generic [ref=e859]:
+                  - heading "Build your own integration." [level=4] [ref=e860]
+                  - paragraph [ref=e861]: Use our SDKs, APIs, MCP server and AI developer tools to build and maintain your own integration with Stripe.
+                - link "Get started" [ref=e863] [cursor=pointer]:
+                  - /url: https://docs.stripe.com/development
+                  - text: Get started
+                  - img [ref=e865]
+      - generic [ref=e869]:
+        - region "What's happening See the latest from Stripe. Carousel navigation" [ref=e870]:
+          - generic [ref=e871]:
+            - generic [ref=e872]:
+              - heading "What's happening" [level=2] [ref=e873]
+              - paragraph [ref=e874]: See the latest from Stripe.
+            - group "Carousel navigation" [ref=e875]:
+              - button "Previous slide" [ref=e876] [cursor=pointer]:
+                - img [ref=e877]
+              - button "Next slide" [ref=e879] [cursor=pointer]:
+                - img [ref=e880]
+          - generic [ref=e884]:
+            - generic [ref=e885]:
+              - generic [ref=e886]:
+                - heading "Businesses on Stripe generated US$1.9tn in 2025." [level=3] [ref=e887]
+                - paragraph [ref=e888]: Our annual letter explores the trends defining the internet economy – including steeper growth for newer businesses, faster international expansion, stablecoin progress, agentic commerce, and more.
+              - link "Read the letter" [ref=e889] [cursor=pointer]:
+                - /url: /in/annual-updates/2025
+                - text: Read the letter
+                - img [ref=e890]
+            - generic:
+              - generic:
+                - heading [level=3]: 150K+ users have their best day ever on Stripe.
+                - paragraph: From Black Friday through Cyber Monday 2025, Stripe processed more than US$40bn for businesses while maintaining a 99.9999% uptime.
+              - link:
+                - /url: /in/newsroom/news/bfcm2025
+                - text: See the numbers
+                - img
+            - generic:
+              - generic:
+                - heading [level=3]: Tidemark's vertical and SMB SaaS benchmark report.
+                - paragraph: Learn what's driving growth in vertical SaaS in 2025 – going multiproduct, embedding fintech and integrating AI into the core of their products.
+              - link:
+                - /url: /in/lp/vertical-saas-benchmark-2025?utm_medium=owned-surfaces&utm_source=33d6&utm_campaign=GLOBAL_4250&utm_content=819a&utm_term=a6a6d7b23e01
+                - text: Get the data
+                - img
+            - generic:
+              - generic:
+                - heading [level=3]: Shopify's Tobi Lütke sits down with John Collison.
+                - paragraph: Hear them discuss the choices that shaped Shopify and Stripe, the future of commerce, and their advice for founders.
+              - link:
+                - /url: https://www.youtube.com/watch?v=eMSqlQMk480
+                - text: Watch video
+                - img
+            - generic:
+              - generic:
+                - heading [level=3]: New tools to process payments outside app stores.
+                - paragraph: New regulations mean new opportunities. Read how Stripe can help you process payments outside of the iOS and Android app stores, giving you more control and helping grow your revenue.
+              - link:
+                - /url: /in/use-cases/in-app-payments
+                - text: Learn how
+                - img
+            - generic:
+              - generic:
+                - heading [level=3]: Crypto.com partners with Stripe to enable better crypto payments.
+                - paragraph: Learn how the partnership can help you tap into a new global customer base by letting customers pay with their crypto balance directly at checkout.
+              - link:
+                - /url: /in/customers/crypto-com-spotlight
+                - text: View announcement
+                - img
+            - generic:
+              - generic:
+                - heading [level=3]: Make your products shoppable through AI platforms.
+                - paragraph: Find out how the Agentic Commerce Protocol (ACP) makes it simple for any business to accept purchases from AI platforms – no major technical changes required.
+              - link:
+                - /url: /in/blog/introducing-our-agentic-commerce-solutions
+                - text: Read more
+                - img
+            - generic:
+              - generic:
+                - heading [level=3]: How leading retailers unify customer experiences and drive growth.
+                - paragraph: Get insights into how other brands have unified their online and in-store experiences and optimised their checkouts for a seamless shopping experience.
+              - link:
+                - /url: /in/lp/how-retailers-drive-growth
+                - text: Get the report
+                - img
+          - generic [ref=e892]: "Item 1 of 8: Businesses on Stripe generated US$1.9tn in 2025."
+        - generic [ref=e893]:
+          - generic [ref=e894]:
+            - heading "Book of the week" [level=3] [ref=e895]
+            - paragraph [ref=e896]: Entrepreneurship starts with ideas.
+          - generic [ref=e902]:
+            - img [ref=e903]
+            - generic [ref=e909]:
+              - generic [ref=e910]:
+                - heading [level=4]
+              - generic [ref=e911]:
+                - paragraph [ref=e912]: "For more ideas on economic progress and technological advancement, see our in-house publications:"
+                - generic [ref=e913]:
+                  - link "Stripe Press" [ref=e914] [cursor=pointer]:
+                    - /url: https://press.stripe.com/
+                    - img [ref=e916]
+                    - generic [ref=e922]: Stripe Press
+                  - link "Works in Progress" [ref=e923] [cursor=pointer]:
+                    - /url: https://worksinprogress.co/
+                    - generic [ref=e926]: Works in Progress
+      - generic [ref=e928]:
+        - generic [ref=e929]:
+          - generic [ref=e930]:
+            - generic [ref=e931]: Ready to get started?
+            - paragraph [ref=e932]: Create an account instantly, or contact us to design a custom package for your business.
+          - generic [ref=e933]:
+            - link "Start now" [ref=e934] [cursor=pointer]:
+              - /url: https://dashboard.stripe.com/register
+              - text: Start now
+              - img [ref=e935]
+            - link "Contact sales" [ref=e937] [cursor=pointer]:
+              - /url: /in/contact/sales
+        - generic [ref=e938]:
+          - generic [ref=e940]:
+            - img [ref=e942]
+            - generic [ref=e945]:
+              - heading "See what you'll pay" [level=4] [ref=e946]
+              - paragraph [ref=e947]: Integrated per-transaction pricing with no hidden fees.
+            - link "Pricing details" [ref=e949] [cursor=pointer]:
+              - /url: /in/pricing
+              - text: Pricing details
+              - img [ref=e951]
+          - generic [ref=e954]:
+            - img [ref=e956]
+            - generic [ref=e960]:
+              - heading "Start building" [level=4] [ref=e961]
+              - paragraph [ref=e962]: Get up and running with Stripe in as little as 10 minutes.
+            - link "Integration options" [ref=e964] [cursor=pointer]:
+              - /url: https://docs.stripe.com/get-started
+              - text: Integration options
+              - img [ref=e966]
+    - contentinfo [ref=e968]:
+      - generic [ref=e969]:
+        - generic [ref=e970]:
+          - generic [ref=e972]:
+            - generic [ref=e973]: Products and pricing
+            - link "Pricing" [ref=e974] [cursor=pointer]:
+              - /url: /in/pricing
+            - link "Atlas" [ref=e975] [cursor=pointer]:
+              - /url: /in/atlas
+            - link "Authorization Boost" [ref=e976] [cursor=pointer]:
+              - /url: /in/authorization-boost
+            - link "Billing" [ref=e977] [cursor=pointer]:
+              - /url: /in/billing
+            - link "Capital" [ref=e978] [cursor=pointer]:
+              - /url: /in/capital
+            - link "Capital for platforms" [ref=e979] [cursor=pointer]:
+              - /url: /in/capital/platforms
+            - link "Checkout" [ref=e980] [cursor=pointer]:
+              - /url: /in/payments/checkout
+            - link "Climate" [ref=e981] [cursor=pointer]:
+              - /url: /in/climate
+            - link "Connect" [ref=e982] [cursor=pointer]:
+              - /url: /in/connect
+            - link "Crypto" [ref=e983] [cursor=pointer]:
+              - /url: /in/use-cases/crypto
+            - link "Data Pipeline" [ref=e984] [cursor=pointer]:
+              - /url: /in/data-pipeline
+            - link "Elements" [ref=e985] [cursor=pointer]:
+              - /url: /in/payments/elements
+            - link "Financial Accounts" [ref=e986] [cursor=pointer]:
+              - /url: /in/financial-accounts
+            - link "Financial Accounts for platforms" [ref=e987] [cursor=pointer]:
+              - /url: /in/financial-accounts/platforms
+            - link "Financial Connections" [ref=e988] [cursor=pointer]:
+              - /url: /in/financial-connections
+            - link "Global Payouts" [ref=e989] [cursor=pointer]:
+              - /url: /in/payouts
+            - link "Identity" [ref=e990] [cursor=pointer]:
+              - /url: /in/identity
+            - link "Invoicing" [ref=e991] [cursor=pointer]:
+              - /url: /in/invoicing
+            - link "Issuing" [ref=e992] [cursor=pointer]:
+              - /url: /in/issuing
+            - link "Link" [ref=e993] [cursor=pointer]:
+              - /url: /in/payments/link
+            - link "Payments" [ref=e994] [cursor=pointer]:
+              - /url: /in/payments
+            - link "Payment Links" [ref=e995] [cursor=pointer]:
+              - /url: /in/payments/payment-links
+            - link "Payment methods" [ref=e996] [cursor=pointer]:
+              - /url: /in/payments/payment-methods
+            - link "Radar" [ref=e997] [cursor=pointer]:
+              - /url: /in/radar
+            - link "Revenue Recognition" [ref=e998] [cursor=pointer]:
+              - /url: /in/revenue-recognition
+            - link "Stripe Sigma" [ref=e999] [cursor=pointer]:
+              - /url: /in/sigma
+            - link "Tax" [ref=e1000] [cursor=pointer]:
+              - /url: /in/tax
+            - link "Terminal" [ref=e1001] [cursor=pointer]:
+              - /url: /in/terminal
+            - link "Usage-based billing" [ref=e1002] [cursor=pointer]:
+              - /url: /in/billing/usage-based-billing
+          - generic [ref=e1003]:
+            - generic [ref=e1004]:
+              - generic [ref=e1005]: Solutions
+              - link "Enterprises" [ref=e1006] [cursor=pointer]:
+                - /url: /in/enterprise
+              - link "Startups" [ref=e1007] [cursor=pointer]:
+                - /url: /in/startups
+              - link "Agentic commerce" [ref=e1008] [cursor=pointer]:
+                - /url: /in/use-cases/agentic-commerce
+              - link "Cryptocurrency" [ref=e1009] [cursor=pointer]:
+                - /url: /in/use-cases/crypto
+              - link "E-commerce" [ref=e1010] [cursor=pointer]:
+                - /url: /in/use-cases/ecommerce
+              - link "Embedded finance" [ref=e1011] [cursor=pointer]:
+                - /url: /in/use-cases/embedded-finance
+              - link "Finance automation" [ref=e1012] [cursor=pointer]:
+                - /url: /in/use-cases/finance-automation
+              - link "Global businesses" [ref=e1013] [cursor=pointer]:
+                - /url: /in/use-cases/global-businesses
+              - link "In-app payments" [ref=e1014] [cursor=pointer]:
+                - /url: /in/use-cases/in-app-payments
+              - link "Marketplaces" [ref=e1015] [cursor=pointer]:
+                - /url: /in/use-cases/marketplaces
+              - link "Platforms" [ref=e1016] [cursor=pointer]:
+                - /url: /in/use-cases/platforms
+              - link "SaaS" [ref=e1017] [cursor=pointer]:
+                - /url: /in/use-cases/saas
+              - link "AI companies" [ref=e1018] [cursor=pointer]:
+                - /url: /in/use-cases/ai
+              - link "Creator economy" [ref=e1019] [cursor=pointer]:
+                - /url: /in/use-cases/creator-economy
+              - link "Hospitality, travel and leisure" [ref=e1020] [cursor=pointer]:
+                - /url: /in/industries/travel
+              - link "Insurance" [ref=e1021] [cursor=pointer]:
+                - /url: /in/industries/insurance
+              - link "Media and entertainment" [ref=e1022] [cursor=pointer]:
+                - /url: /in/industries/media-entertainment
+              - link "Non-profits" [ref=e1023] [cursor=pointer]:
+                - /url: /in/industries/nonprofits
+              - link "Retail" [ref=e1024] [cursor=pointer]:
+                - /url: /in/industries/retail
+            - generic [ref=e1025]:
+              - generic [ref=e1026]: Developers
+              - link "Documentation" [ref=e1027] [cursor=pointer]:
+                - /url: https://docs.stripe.com/
+              - link "API reference" [ref=e1028] [cursor=pointer]:
+                - /url: https://docs.stripe.com/api
+              - link "API status" [ref=e1029] [cursor=pointer]:
+                - /url: https://status.stripe.com/
+              - link "API changelog" [ref=e1030] [cursor=pointer]:
+                - /url: https://docs.stripe.com/changelog
+              - link "Libraries and SDKs" [ref=e1031] [cursor=pointer]:
+                - /url: https://docs.stripe.com/development
+              - link "Developer blog" [ref=e1032] [cursor=pointer]:
+                - /url: https://stripe.dev/
+          - generic [ref=e1033]:
+            - generic [ref=e1034]:
+              - generic [ref=e1035]: Integrations and custom solutions
+              - link "Stripe App Marketplace" [ref=e1036] [cursor=pointer]:
+                - /url: https://marketplace.stripe.com/
+              - link "Stripe Partner ecosystem" [ref=e1037] [cursor=pointer]:
+                - /url: /in/partners
+              - link "Professional services" [ref=e1038] [cursor=pointer]:
+                - /url: /in/professional-services
+            - generic [ref=e1039]:
+              - generic [ref=e1040]: Resources
+              - link "Guides" [ref=e1041] [cursor=pointer]:
+                - /url: /in/guides
+              - link "Customer stories" [ref=e1042] [cursor=pointer]:
+                - /url: /in/customers
+              - link "Blog" [ref=e1043] [cursor=pointer]:
+                - /url: /in/blog
+              - link "Sessions annual conference" [ref=e1044] [cursor=pointer]:
+                - /url: /in/sessions
+              - link "Privacy and terms" [ref=e1045] [cursor=pointer]:
+                - /url: /in/privacy
+              - link "Prohibited and restricted businesses" [ref=e1046] [cursor=pointer]:
+                - /url: /in/legal/restricted-businesses
+              - link "Licences" [ref=e1047] [cursor=pointer]:
+                - /url: /in/spc/licenses
+              - link "Sitemap" [ref=e1048] [cursor=pointer]:
+                - /url: /in/sitemap
+              - link "Cookie settings" [ref=e1049] [cursor=pointer]:
+                - /url: /in/cookie-settings
+              - link "More resources" [ref=e1050] [cursor=pointer]:
+                - /url: /in/resources/more
+          - generic [ref=e1051]:
+            - generic [ref=e1052]:
+              - generic [ref=e1053]: Company
+              - link "Jobs" [ref=e1054] [cursor=pointer]:
+                - /url: /in/jobs
+              - link "Newsroom" [ref=e1055] [cursor=pointer]:
+                - /url: /in/newsroom
+              - link "Stripe Press" [ref=e1056] [cursor=pointer]:
+                - /url: https://press.stripe.com/
+              - link "Contact sales" [ref=e1057] [cursor=pointer]:
+                - /url: /in/contact/sales
+            - generic [ref=e1058]:
+              - generic [ref=e1059]: Support
+              - link "Get support" [ref=e1060] [cursor=pointer]:
+                - /url: https://support.stripe.com/
+              - link "Managed support plans" [ref=e1061] [cursor=pointer]:
+                - /url: /in/support-plans
+            - link "Sign in" [ref=e1063] [cursor=pointer]:
+              - /url: https://dashboard.stripe.com/login
+              - text: Sign in
+              - img [ref=e1065]
+        - generic [ref=e1067]:
+          - generic [ref=e1068]:
+            - combobox "India. Choose your country" [ref=e1069] [cursor=pointer]:
+              - img [ref=e1070]
+              - generic [ref=e1072]: India (English)
+            - paragraph [ref=e1073]: © 2026 Stripe, LLC.
+          - img [ref=e1075]
+  - alert [ref=e1077]

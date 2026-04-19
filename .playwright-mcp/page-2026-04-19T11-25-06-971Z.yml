@@ -1,0 +1,271 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "HK" [ref=e5] [cursor=pointer]:
+        - /url: "#hero"
+      - navigation "Main navigation" [ref=e6]:
+        - list [ref=e7]:
+          - listitem [ref=e8]:
+            - link "About" [ref=e9] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e10]:
+            - link "Experience" [ref=e11] [cursor=pointer]:
+              - /url: "#experience"
+          - listitem [ref=e12]:
+            - link "Projects" [ref=e13] [cursor=pointer]:
+              - /url: "#projects"
+          - listitem [ref=e14]:
+            - link "Skills" [ref=e15] [cursor=pointer]:
+              - /url: "#skills"
+      - link "Get in Touch" [ref=e17] [cursor=pointer]:
+        - /url: "#contact"
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - heading "Building systems that scale to 50 million users" [level=1] [ref=e22]
+          - paragraph [ref=e23]: Software Engineer at PayPal, crafting the communication infrastructure that powers push notifications, emails, and in-app messaging at massive scale.
+          - generic [ref=e24]:
+            - link "View my work →" [ref=e25] [cursor=pointer]:
+              - /url: "#projects"
+              - text: View my work
+              - generic [ref=e26]: →
+            - link "Contact me →" [ref=e27] [cursor=pointer]:
+              - /url: "#contact"
+              - text: Contact me
+              - generic [ref=e28]: →
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]: $
+            - generic [ref=e310]: hunar --about
+            - generic [ref=e38]: "|"
+          - generic [ref=e39]:
+            - generic [ref=e329]: "Name: Hunar Kaur"
+            - generic [ref=e330]: "Role: Software Engineer @ PayPal"
+            - generic [ref=e331]: "Education: IIIT Delhi"
+            - generic [ref=e332]: "Focus: Backend Systems, Scale, Clean Code"
+            - generic [ref=e333]: Ready to collaborate.
+      - generic [ref=e40]:
+        - paragraph [ref=e41]: Trusted by engineers at
+        - generic [ref=e43]:
+          - generic [ref=e44]: PayPal
+          - generic [ref=e45]: IIIT Delhi
+          - generic [ref=e46]: ScrapUncle
+          - generic [ref=e47]: PayPal
+          - generic [ref=e48]: IIIT Delhi
+          - generic [ref=e49]: ScrapUncle
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - paragraph [ref=e54]: About
+        - heading "Engineering with precision and purpose" [level=2] [ref=e55]
+        - paragraph [ref=e56]: Backend engineer who cares about clean architecture, developer experience, and shipping software that works at scale.
+      - generic [ref=e57]:
+        - generic [ref=e58]:
+          - img [ref=e60]
+          - heading "Clean code advocate" [level=3] [ref=e63]
+          - paragraph [ref=e64]: Code reads like prose. Obsessing over naming, structure, and clarity in every commit.
+        - generic [ref=e65]:
+          - img [ref=e67]
+          - heading "Ship early, iterate always" [level=3] [ref=e69]
+          - paragraph [ref=e70]: Get a solid v1 out, gather feedback, iterate relentlessly toward the ideal solution.
+        - generic [ref=e71]:
+          - img [ref=e73]
+          - heading "Engineer for humans" [level=3] [ref=e78]
+          - paragraph [ref=e79]: Designing with end users in mind. Developer experience matters just as much.
+        - generic [ref=e80]:
+          - img [ref=e82]
+          - heading "Leave it better" [level=3] [ref=e85]
+          - paragraph [ref=e86]: Every PR is an opportunity for incremental improvement to the codebase.
+    - generic [ref=e88]:
+      - generic [ref=e89]:
+        - paragraph [ref=e90]: Experience
+        - heading "Where I've made an impact" [level=2] [ref=e91]
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e94]: Jul 2024 – Present
+          - generic [ref=e95]:
+            - heading "Software Engineer 1" [level=3] [ref=e97]
+            - paragraph [ref=e98]: PayPal
+            - paragraph [ref=e99]: Backend engineer for the Communications Hub, building scalable notification infrastructure serving 50M+ users across push, email, and in-app channels.
+            - generic [ref=e100]:
+              - generic [ref=e101]: Java
+              - generic [ref=e102]: Spring Boot
+              - generic [ref=e103]: REST APIs
+              - generic [ref=e104]: Push Notifications
+        - generic [ref=e105]:
+          - generic [ref=e106]: May 2023 – Jul 2023
+          - generic [ref=e107]:
+            - heading "Software Engineer Intern" [level=3] [ref=e109]
+            - paragraph [ref=e110]: PayPal
+            - paragraph [ref=e111]: Reduced API latency through strategic caching layers, improving response times and system reliability for communication services.
+            - generic [ref=e112]:
+              - generic [ref=e113]: Java
+              - generic [ref=e114]: Caching
+              - generic [ref=e115]: API Optimization
+        - generic [ref=e116]:
+          - generic [ref=e117]: Jun 2022 – Aug 2022
+          - generic [ref=e118]:
+            - heading "UI Designer Intern" [level=3] [ref=e120]
+            - paragraph [ref=e121]: ScrapUncle
+            - paragraph [ref=e122]: Designed high-fidelity prototypes and visual assets, collaborating with product teams to improve user engagement and brand consistency.
+            - generic [ref=e123]:
+              - generic [ref=e124]: Figma
+              - generic [ref=e125]: Canva
+              - generic [ref=e126]: UI/UX
+    - generic [ref=e128]:
+      - generic [ref=e129]:
+        - paragraph [ref=e130]: Projects
+        - heading "Things I've built" [level=2] [ref=e131]
+        - paragraph [ref=e132]: A selection of projects that showcase my engineering skills across backend systems, machine learning, and full-stack development.
+      - generic [ref=e133]:
+        - generic [ref=e135]:
+          - generic [ref=e136]:
+            - generic [ref=e137]: "2024"
+            - generic [ref=e138]: Internal
+          - heading "PayPal Communications Hub" [level=3] [ref=e139]
+          - paragraph [ref=e140]: Scalable notification infrastructure powering push, email, and in-app messaging for 50M+ users.
+          - generic [ref=e141]:
+            - generic [ref=e142]: Java
+            - generic [ref=e143]: Spring Boot
+            - generic [ref=e144]: REST APIs
+            - generic [ref=e145]: Scalability
+        - link "2023 Dukh Bank A secure banking application with transaction management, user authentication, and database-backed persistence. Java DBMS Security" [ref=e147] [cursor=pointer]:
+          - /url: https://github.com/HunarKaur25/Dukh_Bank
+          - generic [ref=e148]:
+            - generic [ref=e149]: "2023"
+            - img [ref=e150]
+          - heading "Dukh Bank" [level=3] [ref=e153]
+          - paragraph [ref=e154]: A secure banking application with transaction management, user authentication, and database-backed persistence.
+          - generic [ref=e155]:
+            - generic [ref=e156]: Java
+            - generic [ref=e157]: DBMS
+            - generic [ref=e158]: Security
+        - link "2023 Hybrid Entertainment Recommender ML recommender combining collaborative and content-based filtering for personalized entertainment suggestions. Python Jupyter ML" [ref=e160] [cursor=pointer]:
+          - /url: https://github.com/HunarKaur25/Hybrid-Entertainment-Recommender
+          - generic [ref=e161]:
+            - generic [ref=e162]: "2023"
+            - img [ref=e163]
+          - heading "Hybrid Entertainment Recommender" [level=3] [ref=e166]
+          - paragraph [ref=e167]: ML recommender combining collaborative and content-based filtering for personalized entertainment suggestions.
+          - generic [ref=e168]:
+            - generic [ref=e169]: Python
+            - generic [ref=e170]: Jupyter
+            - generic [ref=e171]: ML
+        - link "2022 Course Similarity Evaluator NLP tool that evaluates and scores similarity between university course descriptions using text analysis. Python NLP Jupyter" [ref=e173] [cursor=pointer]:
+          - /url: https://github.com/HunarKaur25/Course-Similarity-Evaluator
+          - generic [ref=e174]:
+            - generic [ref=e175]: "2022"
+            - img [ref=e176]
+          - heading "Course Similarity Evaluator" [level=3] [ref=e179]
+          - paragraph [ref=e180]: NLP tool that evaluates and scores similarity between university course descriptions using text analysis.
+          - generic [ref=e181]:
+            - generic [ref=e182]: Python
+            - generic [ref=e183]: NLP
+            - generic [ref=e184]: Jupyter
+        - link "2022 Assembler-Simulator Python-based assembler and simulator for a custom instruction set architecture, supporting assembly, execution, and debugging. Python Computer Architecture" [ref=e186] [cursor=pointer]:
+          - /url: https://github.com/HunarKaur25/Assembler-Simulator
+          - generic [ref=e187]:
+            - generic [ref=e188]: "2022"
+            - img [ref=e189]
+          - heading "Assembler-Simulator" [level=3] [ref=e192]
+          - paragraph [ref=e193]: Python-based assembler and simulator for a custom instruction set architecture, supporting assembly, execution, and debugging.
+          - generic [ref=e194]:
+            - generic [ref=e195]: Python
+            - generic [ref=e196]: Computer Architecture
+        - link "2021 Snakes and Ladders Classic game built with object-oriented principles, featuring an interactive board and game logic. Java OOP Game Dev" [ref=e198] [cursor=pointer]:
+          - /url: https://github.com/HunarKaur25/Snakes-and-Ladders
+          - generic [ref=e199]:
+            - generic [ref=e200]: "2021"
+            - img [ref=e201]
+          - heading "Snakes and Ladders" [level=3] [ref=e204]
+          - paragraph [ref=e205]: Classic game built with object-oriented principles, featuring an interactive board and game logic.
+          - generic [ref=e206]:
+            - generic [ref=e207]: Java
+            - generic [ref=e208]: OOP
+            - generic [ref=e209]: Game Dev
+    - generic [ref=e211]:
+      - generic [ref=e212]:
+        - paragraph [ref=e213]: Skills
+        - heading "Technologies & tools" [level=2] [ref=e214]
+      - generic [ref=e215]:
+        - generic [ref=e216]:
+          - heading "Programming" [level=3] [ref=e217]
+          - generic [ref=e218]:
+            - generic [ref=e219]: Java
+            - generic [ref=e221]: Python
+        - generic [ref=e223]:
+          - heading "Backend" [level=3] [ref=e224]
+          - generic [ref=e225]:
+            - generic [ref=e226]: Spring Boot
+            - generic [ref=e228]: REST APIs
+            - generic [ref=e230]: System Caching
+            - generic [ref=e232]: API Optimization
+            - generic [ref=e234]: Scalability
+        - generic [ref=e236]:
+          - heading "Data Science" [level=3] [ref=e237]
+          - generic [ref=e238]:
+            - generic [ref=e239]: Jupyter
+            - generic [ref=e241]: Recommender Systems
+        - generic [ref=e243]:
+          - heading "Design" [level=3] [ref=e244]
+          - generic [ref=e245]:
+            - generic [ref=e246]: Figma
+            - generic [ref=e248]: Canva
+            - generic [ref=e250]: Prototyping
+            - generic [ref=e252]: UI/UX
+    - generic [ref=e256]:
+      - generic [ref=e257]:
+        - paragraph [ref=e258]: Contact
+        - heading "Let's build something together" [level=2] [ref=e259]
+        - paragraph [ref=e260]: I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.
+        - generic [ref=e261]:
+          - link "hunarkaur25@gmail.com" [ref=e262] [cursor=pointer]:
+            - /url: mailto:hunarkaur25@gmail.com
+            - img [ref=e263]
+            - text: hunarkaur25@gmail.com
+          - link "LinkedIn" [ref=e266] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/hunar-kaur-229067242/
+            - img [ref=e267]
+            - text: LinkedIn
+          - link "GitHub" [ref=e271] [cursor=pointer]:
+            - /url: https://github.com/HunarKaur25
+            - img [ref=e272]
+            - text: GitHub
+      - generic [ref=e275]:
+        - generic [ref=e276]:
+          - generic [ref=e277]: Name
+          - textbox "Name" [ref=e278]:
+            - /placeholder: Your name
+          - paragraph [ref=e279]
+        - generic [ref=e280]:
+          - generic [ref=e281]: Email
+          - textbox "Email" [ref=e282]:
+            - /placeholder: you@example.com
+          - paragraph [ref=e283]
+        - generic [ref=e284]:
+          - generic [ref=e285]: Message
+          - textbox "Message" [ref=e286]:
+            - /placeholder: Tell me about your project...
+          - paragraph [ref=e287]
+        - button "Send message →" [ref=e288] [cursor=pointer]:
+          - text: Send message
+          - generic [ref=e289]: →
+        - paragraph
+  - contentinfo [ref=e290]:
+    - generic [ref=e292]:
+      - generic [ref=e293]:
+        - generic [ref=e294]: Hunar Kaur
+        - paragraph [ref=e295]: Software Engineer
+      - generic [ref=e296]:
+        - link "GitHub" [ref=e297] [cursor=pointer]:
+          - /url: https://github.com/HunarKaur25
+          - img [ref=e298]
+        - link "LinkedIn" [ref=e300] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/hunar-kaur-229067242/
+          - img [ref=e301]
+        - link "Email" [ref=e305] [cursor=pointer]:
+          - /url: mailto:hunarkaur25@gmail.com
+          - img [ref=e306]
+      - paragraph [ref=e309]: © 2026 Hunar Kaur

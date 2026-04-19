@@ -1,200 +1,322 @@
-# DESIGN.md — Portfolio Website for a Female Software Engineer
+# Design System Inspired by Stripe
 
-## 1. Visual theme and atmosphere
+## 1. Visual Theme & Atmosphere
 
-The design language is **"refined technical elegance."** It communicates deep technical competence through clean structure and precise spacing, while maintaining warmth and approachability through soft accent tones and considered typography. The aesthetic draws from modern developer tooling (VS Code, Linear) but softens the edges — rounded corners are a touch more generous, whites are slightly warm, and accent colors lean toward rose-violet rather than the typical cold blue. Every element should feel intentional and unhurried. Whitespace is a design tool, not leftover space. The overall impression: someone who writes clean code and thinks clearly.
+Stripe's website is the gold standard of fintech design -- a system that manages to feel simultaneously technical and luxurious, precise and warm. The page opens on a clean white canvas (`#ffffff`) with deep navy headings (`#061b31`) and a signature purple (`#533afd`) that functions as both brand anchor and interactive accent. This isn't the cold, clinical purple of enterprise software; it's a rich, saturated violet that reads as confident and premium. The overall impression is of a financial institution redesigned by a world-class type foundry.
 
-## 2. Color palette and roles
+The custom `sohne-var` variable font is the defining element of Stripe's visual identity. Every text element enables the OpenType `"ss01"` stylistic set, which modifies character shapes for a distinctly geometric, modern feel. At display sizes (48px-56px), sohne-var runs at weight 300 -- an extraordinarily light weight for headlines that creates an ethereal, almost whispered authority. This is the opposite of the "bold hero headline" convention; Stripe's headlines feel like they don't need to shout. The negative letter-spacing (-1.4px at 56px, -0.96px at 48px) tightens the text into dense, engineered blocks. At smaller sizes, the system also uses weight 300 with proportionally reduced tracking, and tabular numerals via `"tnum"` for financial data display.
 
-| Role                | Token                | Value       | Usage                                                        |
-| ------------------- | -------------------- | ----------- | ------------------------------------------------------------ |
-| Background primary  | --bg-primary         | `#FAFAF9`   | Page background — warm off-white, avoids clinical feel       |
-| Background dark     | --bg-dark            | `#1A1A2E`   | Dark sections (hero, footer) — deep navy with subtle warmth  |
-| Surface             | --bg-surface         | `#FFFFFF`   | Cards, panels, elevated content                              |
-| Surface muted       | --bg-muted           | `#F3F0ED`   | Code blocks, subtle highlight areas                          |
-| Accent primary      | --accent-primary     | `#7C3AED`   | Primary interactive elements — confident violet               |
-| Accent secondary    | --accent-secondary   | `#E879A8`   | Secondary highlights, tags, subtle decoration — soft rose     |
-| Accent gradient-start | --gradient-start   | `#7C3AED`   | Gradient start for hero elements                             |
-| Accent gradient-end | --gradient-end       | `#EC4899`   | Gradient end — violet to rose transition                     |
-| Text primary        | --text-primary       | `#1A1A2E`   | Main body text on light backgrounds                          |
-| Text secondary      | --text-secondary     | `#6B7280`   | Captions, metadata, subtle labels                            |
-| Text on dark        | --text-on-dark       | `#F5F5F4`   | Body text on dark backgrounds                                |
-| Text heading dark   | --text-heading-dark  | `#FFFFFF`   | Headings on dark sections                                    |
-| Border default      | --border-default     | `#E5E2DE`   | Card borders, dividers — warm gray                           |
-| Border focus        | --border-focus       | `#7C3AED`   | Focus rings — matches primary accent                         |
-| Success             | --color-success      | `#10B981`   | Status indicators, available for work badge                  |
-| Code text           | --code-text          | `#7C3AED`   | Inline code text color                                       |
-| Code background     | --code-bg            | `#F3F0ED`   | Inline code background                                       |
+What truly distinguishes Stripe is its shadow system. Rather than the flat or single-layer approach of most sites, Stripe uses multi-layer, blue-tinted shadows: the signature `rgba(50,50,93,0.25)` combined with `rgba(0,0,0,0.1)` creates shadows with a cool, almost atmospheric depth -- like elements are floating in a twilight sky. The blue-gray undertone of the primary shadow color (50,50,93) ties directly to the navy-purple brand palette, making even elevation feel on-brand.
 
-### Gradient usage
-- Hero headline or name: `linear-gradient(135deg, #7C3AED, #EC4899)` — used sparingly, only on the primary identity element.
-- Do not apply gradients to buttons, cards, or body text.
+**Key Characteristics:**
+- sohne-var with OpenType `"ss01"` on all text -- a custom stylistic set that defines the brand's letterforms
+- Weight 300 as the signature headline weight -- light, confident, anti-convention
+- Negative letter-spacing at display sizes (-1.4px at 56px, progressive relaxation downward)
+- Blue-tinted multi-layer shadows using `rgba(50,50,93,0.25)` -- elevation that feels brand-colored
+- Deep navy (`#061b31`) headings instead of black -- warm, premium, financial-grade
+- Conservative border-radius (4px-8px) -- nothing pill-shaped, nothing harsh
+- Ruby (`#ea2261`) and magenta (`#f96bee`) accents for gradient and decorative elements
+- `SourceCodePro` as the monospace companion for code and technical labels
 
-## 3. Typography
+## 2. Color Palette & Roles
 
-**Primary font:** Inter (headings + body)
-**Monospace font:** JetBrains Mono (code snippets, tech tags, terminal-style elements)
+### Primary
+- **Stripe Purple** (`#533afd`): Primary brand color, CTA backgrounds, link text, interactive highlights. A saturated blue-violet that anchors the entire system.
+- **Deep Navy** (`#061b31`): `--hds-color-heading-solid`. Primary heading color. Not black, not gray -- a very dark blue that adds warmth and depth to text.
+- **Pure White** (`#ffffff`): Page background, card surfaces, button text on dark backgrounds.
 
-| Level         | Size   | Weight | Line-height | Letter-spacing | Usage                                       |
-| ------------- | ------ | ------ | ----------- | -------------- | ------------------------------------------- |
-| Display       | 56px   | 700    | 1.1         | -1.5px         | Hero name / main headline only              |
-| Heading 1     | 36px   | 600    | 1.2         | -0.8px         | Section titles ("Projects", "Experience")   |
-| Heading 2     | 24px   | 600    | 1.3         | -0.5px         | Card titles, project names                  |
-| Heading 3     | 18px   | 600    | 1.4         | -0.2px         | Subsection headings                         |
-| Body          | 16px   | 400    | 1.7         | 0              | Paragraphs, descriptions                    |
-| Body small    | 14px   | 400    | 1.6         | 0              | Secondary descriptions, metadata            |
-| Caption       | 12px   | 500    | 1.4         | 0.3px          | Labels, dates, badge text                   |
-| Code inline   | 14px   | 400    | 1.5         | 0              | Inline code references (JetBrains Mono)     |
+### Brand & Dark
+- **Brand Dark** (`#1c1e54`): `--hds-color-util-brand-900`. Deep indigo for dark sections, footer backgrounds, and immersive brand moments.
+- **Dark Navy** (`#0d253d`): `--hds-color-core-neutral-975`. The darkest neutral -- almost-black with a blue undertone for maximum depth without harshness.
 
-### Typography rules
-- Headings use tight negative letter-spacing to feel purposeful and dense.
-- Body text uses generous line-height (1.7) for comfortable reading.
-- Never use more than 3 font weights on a single page.
-- Code/tech terms in body text use `JetBrains Mono` at 14px with a muted background pill.
-- Max paragraph width: 680px for readability.
+### Accent Colors
+- **Ruby** (`#ea2261`): `--hds-color-accentColorMode-ruby-icon-solid`. Warm red-pink for icons, alerts, and accent elements.
+- **Magenta** (`#f96bee`): `--hds-color-accentColorMode-magenta-icon-gradientMiddle`. Vivid pink-purple for gradients and decorative highlights.
+- **Magenta Light** (`#ffd7ef`): `--hds-color-util-accent-magenta-100`. Tinted surface for magenta-themed cards and badges.
 
-## 4. Component styles
+### Interactive
+- **Primary Purple** (`#533afd`): Primary link color, active states, selected elements.
+- **Purple Hover** (`#4434d4`): Darker purple for hover states on primary elements.
+- **Purple Deep** (`#2e2b8c`): `--hds-color-button-ui-iconHover`. Dark purple for icon hover states.
+- **Purple Light** (`#b9b9f9`): `--hds-color-action-bg-subduedHover`. Soft lavender for subdued hover backgrounds.
+- **Purple Mid** (`#665efd`): `--hds-color-input-selector-text-range`. Range selector and input highlight color.
 
-### Button (primary)
-- Background: var(--accent-primary)
-- Color: #FFFFFF
-- Padding: 12px 24px
-- Border-radius: 8px
-- Font-size: 15px, weight 500
-- Hover: brightness(1.1), translateY(-1px), shadow level 1
-- Focus: 2px ring var(--border-focus) offset 2px
-- Disabled: opacity 0.5, pointer-events none
-- Transition: all 0.2s ease
+### Neutral Scale
+- **Heading** (`#061b31`): Primary headings, nav text, strong labels.
+- **Label** (`#273951`): `--hds-color-input-text-label`. Form labels, secondary headings.
+- **Body** (`#64748d`): Secondary text, descriptions, captions.
+- **Success Green** (`#15be53`): Status badges, success indicators (with 0.2-0.4 alpha for backgrounds/borders).
+- **Success Text** (`#108c3d`): Success badge text color.
+- **Lemon** (`#9b6829`): `--hds-color-core-lemon-500`. Warning and highlight accent.
 
-### Button (secondary / outline)
+### Surface & Borders
+- **Border Default** (`#e5edf5`): Standard border color for cards, dividers, and containers.
+- **Border Purple** (`#b9b9f9`): Active/selected state borders on buttons and inputs.
+- **Border Soft Purple** (`#d6d9fc`): Subtle purple-tinted borders for secondary elements.
+- **Border Magenta** (`#ffd7ef`): Pink-tinted borders for magenta-themed elements.
+- **Border Dashed** (`#362baa`): Dashed borders for drop zones and placeholder elements.
+
+### Shadow Colors
+- **Shadow Blue** (`rgba(50,50,93,0.25)`): The signature -- blue-tinted primary shadow color.
+- **Shadow Dark Blue** (`rgba(3,3,39,0.25)`): Deeper blue shadow for elevated elements.
+- **Shadow Black** (`rgba(0,0,0,0.1)`): Secondary shadow layer for depth reinforcement.
+- **Shadow Ambient** (`rgba(23,23,23,0.08)`): Soft ambient shadow for subtle elevation.
+- **Shadow Soft** (`rgba(23,23,23,0.06)`): Minimal ambient shadow for light lift.
+
+## 3. Typography Rules
+
+### Font Family
+- **Primary**: `sohne-var`, with fallback: `SF Pro Display`
+- **Monospace**: `SourceCodePro`, with fallback: `SFMono-Regular`
+- **OpenType Features**: `"ss01"` enabled globally on all sohne-var text; `"tnum"` for tabular numbers on financial data and captions.
+
+### Hierarchy
+
+| Role | Font | Size | Weight | Line Height | Letter Spacing | Features | Notes |
+|------|------|------|--------|-------------|----------------|----------|-------|
+| Display Hero | sohne-var | 56px (3.50rem) | 300 | 1.03 (tight) | -1.4px | ss01 | Maximum size, whisper-weight authority |
+| Display Large | sohne-var | 48px (3.00rem) | 300 | 1.15 (tight) | -0.96px | ss01 | Secondary hero headlines |
+| Section Heading | sohne-var | 32px (2.00rem) | 300 | 1.10 (tight) | -0.64px | ss01 | Feature section titles |
+| Sub-heading Large | sohne-var | 26px (1.63rem) | 300 | 1.12 (tight) | -0.26px | ss01 | Card headings, sub-sections |
+| Sub-heading | sohne-var | 22px (1.38rem) | 300 | 1.10 (tight) | -0.22px | ss01 | Smaller section heads |
+| Body Large | sohne-var | 18px (1.13rem) | 300 | 1.40 | normal | ss01 | Feature descriptions, intro text |
+| Body | sohne-var | 16px (1.00rem) | 300-400 | 1.40 | normal | ss01 | Standard reading text |
+| Button | sohne-var | 16px (1.00rem) | 400 | 1.00 (tight) | normal | ss01 | Primary button text |
+| Button Small | sohne-var | 14px (0.88rem) | 400 | 1.00 (tight) | normal | ss01 | Secondary/compact buttons |
+| Link | sohne-var | 14px (0.88rem) | 400 | 1.00 (tight) | normal | ss01 | Navigation links |
+| Caption | sohne-var | 13px (0.81rem) | 400 | normal | normal | ss01 | Small labels, metadata |
+| Caption Small | sohne-var | 12px (0.75rem) | 300-400 | 1.33-1.45 | normal | ss01 | Fine print, timestamps |
+| Caption Tabular | sohne-var | 12px (0.75rem) | 300-400 | 1.33 | -0.36px | tnum | Financial data, numbers |
+| Micro | sohne-var | 10px (0.63rem) | 300 | 1.15 (tight) | 0.1px | ss01 | Tiny labels, axis markers |
+| Micro Tabular | sohne-var | 10px (0.63rem) | 300 | 1.15 (tight) | -0.3px | tnum | Chart data, small numbers |
+| Nano | sohne-var | 8px (0.50rem) | 300 | 1.07 (tight) | normal | ss01 | Smallest labels |
+| Code Body | SourceCodePro | 12px (0.75rem) | 500 | 2.00 (relaxed) | normal | -- | Code blocks, syntax |
+| Code Bold | SourceCodePro | 12px (0.75rem) | 700 | 2.00 (relaxed) | normal | -- | Bold code, keywords |
+| Code Label | SourceCodePro | 12px (0.75rem) | 500 | 2.00 (relaxed) | normal | uppercase | Technical labels |
+| Code Micro | SourceCodePro | 9px (0.56rem) | 500 | 1.00 (tight) | normal | ss01 | Tiny code annotations |
+
+### Principles
+- **Light weight as signature**: Weight 300 at display sizes is Stripe's most distinctive typographic choice. Where others use 600-700 to command attention, Stripe uses lightness as luxury -- the text is so confident it doesn't need weight to be authoritative.
+- **ss01 everywhere**: The `"ss01"` stylistic set is non-negotiable. It modifies specific glyphs (likely alternate `a`, `g`, `l` forms) to create a more geometric, contemporary feel across all sohne-var text.
+- **Two OpenType modes**: `"ss01"` for display/body text, `"tnum"` for tabular numerals in financial data. These never overlap -- a number in a paragraph uses ss01, a number in a data table uses tnum.
+- **Progressive tracking**: Letter-spacing tightens proportionally with size: -1.4px at 56px, -0.96px at 48px, -0.64px at 32px, -0.26px at 26px, normal at 16px and below.
+- **Two-weight simplicity**: Primarily 300 (body and headings) and 400 (UI/buttons). No bold (700) in the primary font -- SourceCodePro uses 500/700 for code contrast.
+
+## 4. Component Stylings
+
+### Buttons
+
+**Primary Purple**
+- Background: `#533afd`
+- Text: `#ffffff`
+- Padding: 8px 16px
+- Radius: 4px
+- Font: 16px sohne-var weight 400, `"ss01"`
+- Hover: `#4434d4` background
+- Use: Primary CTA ("Start now", "Contact sales")
+
+**Ghost / Outlined**
 - Background: transparent
-- Border: 1.5px solid var(--border-default)
-- Color: var(--text-primary)
-- Padding: 12px 24px
-- Border-radius: 8px
-- Hover: background var(--bg-muted), border-color var(--accent-primary)
-- Transition: all 0.2s ease
+- Text: `#533afd`
+- Padding: 8px 16px
+- Radius: 4px
+- Border: `1px solid #b9b9f9`
+- Font: 16px sohne-var weight 400, `"ss01"`
+- Hover: background shifts to `rgba(83,58,253,0.05)`
+- Use: Secondary actions
 
-### Card (project card)
-- Background: var(--bg-surface)
-- Border: 1px solid var(--border-default)
-- Border-radius: 12px
-- Padding: 24px
-- Shadow: 0 1px 3px rgba(0,0,0,0.04)
-- Hover: shadow 0 8px 24px rgba(124,58,237,0.08), translateY(-2px), border-color var(--accent-primary) at 30% opacity
-- Transition: all 0.3s ease
-- Image area: border-radius 8px, aspect-ratio 16/9, object-fit cover
+**Transparent Info**
+- Background: transparent
+- Text: `#2874ad`
+- Padding: 8px 16px
+- Radius: 4px
+- Border: `1px solid rgba(43,145,223,0.2)`
+- Use: Tertiary/info-level actions
 
-### Tag / tech badge
-- Background: var(--code-bg)
-- Color: var(--accent-primary)
-- Font: JetBrains Mono, 12px, weight 500
-- Padding: 4px 10px
-- Border-radius: 6px
-- No border, no shadow
+**Neutral Ghost**
+- Background: transparent (`rgba(255,255,255,0)`)
+- Text: `rgba(16,16,16,0.3)`
+- Padding: 8px 16px
+- Radius: 4px
+- Outline: `1px solid rgb(212,222,233)`
+- Use: Disabled or muted actions
+
+### Cards & Containers
+- Background: `#ffffff`
+- Border: `1px solid #e5edf5` (standard) or `1px solid #061b31` (dark accent)
+- Radius: 4px (tight), 5px (standard), 6px (comfortable), 8px (featured)
+- Shadow (standard): `rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px`
+- Shadow (ambient): `rgba(23,23,23,0.08) 0px 15px 35px 0px`
+- Hover: shadow intensifies, often adding the blue-tinted layer
+
+### Badges / Tags / Pills
+**Neutral Pill**
+- Background: `#ffffff`
+- Text: `#000000`
+- Padding: 0px 6px
+- Radius: 4px
+- Border: `1px solid #f6f9fc`
+- Font: 11px weight 400
+
+**Success Badge**
+- Background: `rgba(21,190,83,0.2)`
+- Text: `#108c3d`
+- Padding: 1px 6px
+- Radius: 4px
+- Border: `1px solid rgba(21,190,83,0.4)`
+- Font: 10px weight 300
+
+### Inputs & Forms
+- Border: `1px solid #e5edf5`
+- Radius: 4px
+- Focus: `1px solid #533afd` or purple ring
+- Label: `#273951`, 14px sohne-var
+- Text: `#061b31`
+- Placeholder: `#64748d`
 
 ### Navigation
-- Position: fixed top, full width
-- Background: rgba(250,250,249,0.85) with backdrop-filter: blur(12px)
-- Height: 64px
-- Border-bottom: 1px solid var(--border-default)
-- Links: 14px, weight 500, color var(--text-secondary)
-- Active link: color var(--accent-primary)
-- Hover: color var(--text-primary)
-- Mobile: hamburger menu, slide-in from right
+- Clean horizontal nav on white, sticky with blur backdrop
+- Brand logotype left-aligned
+- Links: sohne-var 14px weight 400, `#061b31` text with `"ss01"`
+- Radius: 6px on nav container
+- CTA: purple button right-aligned ("Sign in", "Start now")
+- Mobile: hamburger toggle with 6px radius
 
-### Section heading
-- Includes a small overline label (Caption style, uppercase, accent color, letter-spacing 1.5px)
-- Main heading below in H1 style
-- Optional subtitle in Body style, color var(--text-secondary), max-width 560px
+### Decorative Elements
+**Dashed Borders**
+- `1px dashed #362baa` (purple) for placeholder/drop zones
+- `1px dashed #ffd7ef` (magenta) for magenta-themed decorative borders
 
-### Footer
-- Background: var(--bg-dark)
-- Text: var(--text-on-dark)
-- Padding: 64px vertical
-- Social icons: 20px, color var(--text-secondary), hover color var(--accent-secondary)
+**Gradient Accents**
+- Ruby-to-magenta gradients (`#ea2261` to `#f96bee`) for hero decorations
+- Brand dark sections use `#1c1e54` backgrounds with white text
 
-## 5. Layout principles
+## 5. Layout Principles
 
-- Base unit: 4px
-- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128
-- Max content width: 1120px
-- Content padding (horizontal): 24px mobile, 48px tablet, 64px desktop
-- Section vertical gap: 96px (desktop), 64px (mobile)
-- Card grid: 1 column mobile, 2 columns tablet, 3 columns desktop
-- Card grid gap: 24px
-- Border-radius scale: 6px (badge/tag), 8px (button/input), 12px (card), 16px (modal/image)
-- The hero section is full viewport height on desktop, auto on mobile
-- Content flows in a single column on all screen sizes — no complex multi-column body layouts
+### Spacing System
+- Base unit: 8px
+- Scale: 1px, 2px, 4px, 6px, 8px, 10px, 11px, 12px, 14px, 16px, 18px, 20px
+- Notable: The scale is dense at the small end (every 2px from 4-12), reflecting Stripe's precision-oriented UI for financial data
 
-## 6. Depth and elevation
+### Grid & Container
+- Max content width: approximately 1080px
+- Hero: centered single-column with generous padding, lightweight headlines
+- Feature sections: 2-3 column grids for feature cards
+- Full-width dark sections with `#1c1e54` background for brand immersion
+- Code/dashboard previews as contained cards with blue-tinted shadows
 
-| Level   | Usage              | Shadow                                         |
-| ------- | ------------------ | ---------------------------------------------- |
-| Level 0 | Page background    | none                                           |
-| Level 1 | Cards at rest      | 0 1px 3px rgba(0,0,0,0.04)                    |
-| Level 2 | Cards on hover     | 0 8px 24px rgba(124,58,237,0.08)               |
-| Level 3 | Dropdown, tooltip  | 0 4px 16px rgba(0,0,0,0.1)                    |
-| Level 4 | Modal, dialog      | 0 16px 48px rgba(0,0,0,0.15)                  |
+### Whitespace Philosophy
+- **Precision spacing**: Unlike the vast emptiness of minimalist systems, Stripe uses measured, purposeful whitespace. Every gap is a deliberate typographic choice.
+- **Dense data, generous chrome**: Financial data displays (tables, charts) are tightly packed, but the UI chrome around them is generously spaced. This creates a sense of controlled density -- like a well-organized spreadsheet in a beautiful frame.
+- **Section rhythm**: White sections alternate with dark brand sections (`#1c1e54`), creating a dramatic light/dark cadence that prevents monotony without introducing arbitrary color.
 
-### Depth rules
-- Prefer border over shadow for static separation.
-- Shadows only appear on interactive hover states and floating elements.
-- The accent-tinted shadow on card hover (Level 2) is the signature depth effect — it adds a subtle violet cast that reinforces the brand.
-- Never stack shadows. One level per element.
+### Border Radius Scale
+- Micro (1px): Fine-grained elements, subtle rounding
+- Standard (4px): Buttons, inputs, badges, cards -- the workhorse
+- Comfortable (5px): Standard card containers
+- Relaxed (6px): Navigation, larger interactive elements
+- Large (8px): Featured cards, hero elements
+- Compound: `0px 0px 6px 6px` for bottom-rounded containers (tab panels, dropdown footers)
 
-## 7. Do's and don'ts
+## 6. Depth & Elevation
+
+| Level | Treatment | Use |
+|-------|-----------|-----|
+| Flat (Level 0) | No shadow | Page background, inline text |
+| Ambient (Level 1) | `rgba(23,23,23,0.06) 0px 3px 6px` | Subtle card lift, hover hints |
+| Standard (Level 2) | `rgba(23,23,23,0.08) 0px 15px 35px` | Standard cards, content panels |
+| Elevated (Level 3) | `rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px` | Featured cards, dropdowns, popovers |
+| Deep (Level 4) | `rgba(3,3,39,0.25) 0px 14px 21px -14px, rgba(0,0,0,0.1) 0px 8px 17px -8px` | Modals, floating panels |
+| Ring (Accessibility) | `2px solid #533afd` outline | Keyboard focus ring |
+
+**Shadow Philosophy**: Stripe's shadow system is built on a principle of chromatic depth. Where most design systems use neutral gray or black shadows, Stripe's primary shadow color (`rgba(50,50,93,0.25)`) is a deep blue-gray that echoes the brand's navy palette. This creates shadows that don't just add depth -- they add brand atmosphere. The multi-layer approach pairs this blue-tinted shadow with a pure black secondary layer (`rgba(0,0,0,0.1)`) at a different offset, creating a parallax-like depth where the branded shadow sits farther from the element and the neutral shadow sits closer. The negative spread values (-30px, -18px) ensure shadows don't extend beyond the element's footprint horizontally, keeping elevation vertical and controlled.
+
+### Decorative Depth
+- Dark brand sections (`#1c1e54`) create immersive depth through background color contrast
+- Gradient overlays with ruby-to-magenta transitions for hero decorations
+- Shadow color `rgba(0,55,112,0.08)` (`--hds-color-shadow-sm-top`) for top-edge shadows on sticky elements
+
+## 7. Do's and Don'ts
 
 ### Do
-- Use whitespace generously — let content breathe, especially between sections.
-- Use the violet-to-rose gradient only on the hero name or a single primary CTA — never on more than one element per page.
-- Use JetBrains Mono for tech terms, skills, and code — it signals "engineer."
-- Keep cards minimal: image + title + short description + tags. No clutter.
-- Use subtle hover animations (translateY, shadow shift) to make the interface feel alive.
-- Use the overline + heading pattern for section titles — it adds structure without weight.
-- Keep the overall vibe professional but personable — this is a portfolio, not a corporate site.
+- Use sohne-var with `"ss01"` on every text element -- the stylistic set IS the brand
+- Use weight 300 for all headlines and body text -- lightness is the signature
+- Apply blue-tinted shadows (`rgba(50,50,93,0.25)`) for all elevated elements
+- Use `#061b31` (deep navy) for headings instead of `#000000` -- the warmth matters
+- Keep border-radius between 4px-8px -- conservative rounding is intentional
+- Use `"tnum"` for any tabular/financial number display
+- Layer shadows: blue-tinted far + neutral close for depth parallax
+- Use `#533afd` purple as the primary interactive/CTA color
 
 ### Don't
-- Don't use gradients on buttons, cards, or backgrounds (only the hero text element).
-- Don't use more than 2 colors in any single component.
-- Don't mix warm and cool grays — stick to the warm gray system (--border-default, --bg-muted).
-- Don't use heavy drop shadows. Depth comes from borders and very subtle shadows.
-- Don't center-align body paragraphs — always left-align. Center-alignment only for short hero taglines.
-- Don't use icon libraries with inconsistent styles — pick one set (Lucide recommended) and stick with it.
-- Don't add decorative illustrations or stock photos. Use real project screenshots or abstract geometric accents.
-- Don't use rounded-full on rectangular buttons.
-- Don't exceed 60ch line length for body text.
+- Don't use weight 600-700 for sohne-var headlines -- weight 300 is the brand voice
+- Don't use large border-radius (12px+, pill shapes) on cards or buttons -- Stripe is conservative
+- Don't use neutral gray shadows -- always tint with blue (`rgba(50,50,93,...)`)
+- Don't skip `"ss01"` on any sohne-var text -- the alternate glyphs define the personality
+- Don't use pure black (`#000000`) for headings -- always `#061b31` deep navy
+- Don't use warm accent colors (orange, yellow) for interactive elements -- purple is primary
+- Don't apply positive letter-spacing at display sizes -- Stripe tracks tight
+- Don't use the magenta/ruby accents for buttons or links -- they're decorative/gradient only
 
-## 8. Responsive behavior
+## 8. Responsive Behavior
 
-| Breakpoint | Width      | Behavior                                              |
-| ---------- | ---------- | ----------------------------------------------------- |
-| Mobile     | < 640px    | Single column, hamburger nav, stacked cards           |
-| Tablet     | 640–1024px | 2-column card grid, condensed hero                    |
-| Desktop    | > 1024px   | Full layout, 3-column grid, fixed nav                 |
+### Breakpoints
+| Name | Width | Key Changes |
+|------|-------|-------------|
+| Mobile | <640px | Single column, reduced heading sizes, stacked cards |
+| Tablet | 640-1024px | 2-column grids, moderate padding |
+| Desktop | 1024-1280px | Full layout, 3-column feature grids |
+| Large Desktop | >1280px | Centered content with generous margins |
 
-### Responsive rules
-- Touch target minimum: 44×44px
-- Font sizes scale down by ~15% on mobile (Display: 36px, H1: 28px, Body: 15px)
-- Section gap reduces to 64px on mobile
-- Navigation becomes a hamburger with a full-screen overlay on mobile
-- Hero section: full viewport height on desktop, auto height on mobile with reduced padding
-- Card images maintain 16:9 aspect ratio at all sizes
-- Horizontal padding: 24px on mobile, never less
+### Touch Targets
+- Buttons use comfortable padding (8px-16px vertical)
+- Navigation links at 14px with adequate spacing
+- Badges have 6px horizontal padding minimum for tap targets
+- Mobile nav toggle with 6px radius button
 
-## 9. Agent prompt guide
+### Collapsing Strategy
+- Hero: 56px display -> 32px on mobile, weight 300 maintained
+- Navigation: horizontal links + CTAs -> hamburger toggle
+- Feature cards: 3-column -> 2-column -> single column stacked
+- Dark brand sections: maintain full-width treatment, reduce internal padding
+- Financial data tables: horizontal scroll on mobile
+- Section spacing: 64px+ -> 40px on mobile
+- Typography scale compresses: 56px -> 48px -> 32px hero sizes across breakpoints
 
-### Quick palette
-- Light bg: `#FAFAF9`, Surface: `#FFFFFF`, Dark sections: `#1A1A2E`
-- Accent: `#7C3AED` (violet), Secondary: `#E879A8` (rose)
-- Gradient (hero only): `linear-gradient(135deg, #7C3AED, #EC4899)`
-- Text: `#1A1A2E` (primary), `#6B7280` (secondary)
-- Border: `#E5E2DE`
+### Image Behavior
+- Dashboard/product screenshots maintain blue-tinted shadow at all sizes
+- Hero gradient decorations simplify on mobile
+- Code blocks maintain `SourceCodePro` treatment, may horizontally scroll
+- Card images maintain consistent 4px-6px border-radius
 
-### Ready-to-use prompts
-- **"Build the hero section"** → Full-height on desktop, dark background (#1A1A2E). Large display name with gradient text (violet→rose). Short tagline centered below in 18px, --text-on-dark. One primary CTA button and one outline button side by side. Subtle scroll indicator at the bottom.
-- **"Create the projects grid"** → Overline label + H1 section heading. 3-column card grid on desktop. Each card: project screenshot (16:9, rounded-8), H2 title, 2-line description (Body small), row of tech tags (JetBrains Mono pills). Hover lifts card with violet-tinted shadow.
-- **"Build the skills/tech stack section"** → Light background. Group skills by category (Frontend, Backend, Tools). Each skill is a pill/badge with icon + label. Use JetBrains Mono for skill names. Subtle grid or flex wrap layout.
-- **"Create the about section"** → Two-column on desktop: left side has a professional photo (border-radius 12px), right side has heading + 2-3 paragraphs (max 680px width). On mobile, photo stacks above text.
-- **"Build the contact section"** → Dark background (#1A1A2E). Centered layout. H1 heading in white, subtitle in --text-secondary. Email link styled as primary button. Row of social icons (GitHub, LinkedIn, Twitter) below. Keep minimal.
-- **"Create the experience/timeline"** → Vertical timeline with left date labels and right content cards. Accent-colored timeline line and dots. Each entry: company name (H3), role (Body, accent color), date range (Caption), description (Body small). On mobile, single-column stacked.
+## 9. Agent Prompt Guide
+
+### Quick Color Reference
+- Primary CTA: Stripe Purple (`#533afd`)
+- CTA Hover: Purple Dark (`#4434d4`)
+- Background: Pure White (`#ffffff`)
+- Heading text: Deep Navy (`#061b31`)
+- Body text: Slate (`#64748d`)
+- Label text: Dark Slate (`#273951`)
+- Border: Soft Blue (`#e5edf5`)
+- Link: Stripe Purple (`#533afd`)
+- Dark section: Brand Dark (`#1c1e54`)
+- Success: Green (`#15be53`)
+- Accent decorative: Ruby (`#ea2261`), Magenta (`#f96bee`)
+
+### Example Component Prompts
+- "Create a hero section on white background. Headline at 48px sohne-var weight 300, line-height 1.15, letter-spacing -0.96px, color #061b31, font-feature-settings 'ss01'. Subtitle at 18px weight 300, line-height 1.40, color #64748d. Purple CTA button (#533afd, 4px radius, 8px 16px padding, white text) and ghost button (transparent, 1px solid #b9b9f9, #533afd text, 4px radius)."
+- "Design a card: white background, 1px solid #e5edf5 border, 6px radius. Shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px. Title at 22px sohne-var weight 300, letter-spacing -0.22px, color #061b31, 'ss01'. Body at 16px weight 300, #64748d."
+- "Build a success badge: rgba(21,190,83,0.2) background, #108c3d text, 4px radius, 1px 6px padding, 10px sohne-var weight 300, border 1px solid rgba(21,190,83,0.4)."
+- "Create navigation: white sticky header with backdrop-filter blur(12px). sohne-var 14px weight 400 for links, #061b31 text, 'ss01'. Purple CTA 'Start now' right-aligned (#533afd bg, white text, 4px radius). Nav container 6px radius."
+- "Design a dark brand section: #1c1e54 background, white text. Headline 32px sohne-var weight 300, letter-spacing -0.64px, 'ss01'. Body 16px weight 300, rgba(255,255,255,0.7). Cards inside use rgba(255,255,255,0.1) border with 6px radius."
+
+### Iteration Guide
+1. Always enable `font-feature-settings: "ss01"` on sohne-var text -- this is the brand's typographic DNA
+2. Weight 300 is the default; use 400 only for buttons/links/navigation
+3. Shadow formula: `rgba(50,50,93,0.25) 0px Y1 B1 -S1, rgba(0,0,0,0.1) 0px Y2 B2 -S2` where Y1/B1 are larger (far shadow) and Y2/B2 are smaller (near shadow)
+4. Heading color is `#061b31` (deep navy), body is `#64748d` (slate), labels are `#273951` (dark slate)
+5. Border-radius stays in the 4px-8px range -- never use pill shapes or large rounding
+6. Use `"tnum"` for any numbers in tables, charts, or financial displays
+7. Dark sections use `#1c1e54` -- not black, not gray, but a deep branded indigo
+8. SourceCodePro for code at 12px/500 with 2.00 line-height (very generous for readability)

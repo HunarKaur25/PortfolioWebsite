@@ -5,47 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hunar Kaur — Software Engineer</title>
   <meta name="description" content="Hunar Kaur — Backend-focused Software Engineer at PayPal. IIIT Delhi Alumna. Building scalable communication systems for 50M+ users.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
+  <!-- Three.js gradient trunk -->
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+
   <!-- Navigation -->
   <header class="nav" id="nav">
-    <div class="nav__inner container">
-      <a href="#hero" class="nav__logo">Hunar Kaur</a>
-
-      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
-        <span class="nav__hamburger"></span>
-      </button>
-
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo">HK</a>
       <nav class="nav__menu" aria-label="Main navigation">
         <ul class="nav__list">
-          <li><a href="#hero" class="nav__link nav__link--active">Home</a></li>
           <li><a href="#about" class="nav__link">About</a></li>
           <li><a href="#experience" class="nav__link">Experience</a></li>
           <li><a href="#projects" class="nav__link">Projects</a></li>
           <li><a href="#skills" class="nav__link">Skills</a></li>
-          <li><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
       </nav>
-
-      <button class="nav__theme-toggle" aria-label="Toggle dark mode">
-        <svg class="nav__theme-icon nav__theme-icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <svg class="nav__theme-icon nav__theme-icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+      <div class="nav__actions">
+        <button class="nav__theme-toggle" aria-label="Toggle dark mode" id="themeToggle">
+          <svg class="theme-icon theme-icon--sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="theme-icon theme-icon--moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--nav">Get in Touch</a>
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
+          <span class="nav__hamburger"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -54,70 +47,138 @@
 
     <!-- Hero -->
     <section class="hero" id="hero">
-      <div class="container">
-        <div class="hero__inner">
-          <div class="hero__content">
-            <h1 class="hero__name" aria-label="Hunar Kaur"><span class="hero__name-text">Hunar Kaur</span></h1>
-            <p class="hero__subtitle">
-              <span class="hero__typewriter"></span><span class="hero__cursor">|</span>
-            </p>
-            <div class="hero__ctas">
-              <a href="#projects" class="btn btn--primary">View My Work</a>
-              <a href="#contact" class="btn btn--outline">Get in Touch</a>
+      <div class="container hero__container">
+        <div class="hero__content">
+          <h1 class="hero__headline" data-animate="fade-up">
+            Building systems that scale to
+            <span class="hero__highlight">50 million</span> users
+          </h1>
+          <p class="hero__sub" data-animate="fade-up" data-delay="100">
+            Software Engineer at PayPal, crafting the communication infrastructure that powers push notifications, emails, and in-app messaging at massive scale.
+          </p>
+          <div class="hero__ctas" data-animate="fade-up" data-delay="200">
+            <a href="#projects" class="btn btn--primary">View my work <span class="btn__arrow">&rarr;</span></a>
+            <a href="#contact" class="btn btn--ghost">Contact me <span class="btn__arrow">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="hero__visual" data-animate="fade-up" data-delay="300">
+          <div class="hero__card">
+            <div class="hero__card-header">
+              <span class="hero__card-dot" style="background:#ff5f57"></span>
+              <span class="hero__card-dot" style="background:#febc2e"></span>
+              <span class="hero__card-dot" style="background:#28c840"></span>
+            </div>
+            <div class="hero__terminal">
+              <div class="hero__terminal-line">
+                <span class="t-prompt">$</span>
+                <span class="t-cmd" id="terminal-text"></span>
+                <span class="t-cursor">|</span>
+              </div>
+              <div class="hero__terminal-output" id="terminal-output"></div>
             </div>
           </div>
-          <div class="hero__image-wrapper">
-            <img src="resources/hunar.jpg" alt="Hunar Kaur, Software Engineer" loading="eager">
+        </div>
+      </div>
+
+      <div class="hero__logos" data-animate="fade-up" data-delay="400">
+        <p class="hero__logos-label">Experience at</p>
+        <div class="hero__logos-track">
+          <div class="hero__logos-slide" aria-hidden="true">
+            <span class="hero__logo-item">PayPal</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">IIIT Delhi</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">ScrapUncle</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">PayPal</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">IIIT Delhi</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">ScrapUncle</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">PayPal</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">IIIT Delhi</span>
+            <span class="hero__logo-sep">&middot;</span>
+            <span class="hero__logo-item">ScrapUncle</span>
+            <span class="hero__logo-sep">&middot;</span>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="hero__gradient-bar" aria-hidden="true"></div>
 
     <!-- About -->
-    <section id="about">
+    <section class="section" id="about">
       <div class="container">
-        <p class="section__overline reveal">About</p>
-        <h2 class="section__title reveal">Building for 50M+ users</h2>
-        <p class="about__body reveal">
-          I'm a backend-focused Software Engineer at PayPal, where I build and scale the Communications Hub that powers push notifications, emails, and in-app messages for over 50 million users. An IIIT Delhi alumna, I care deeply about clean architecture, developer experience, and shipping software that actually works at scale.
-        </p>
-        <div class="about__maxims">
-          <div class="about__maxim card stagger-item">
-            <h3 class="about__maxim-title">Simplicity is the ultimate sophistication</h3>
-            <p class="about__maxim-desc">Code reads like prose. Obsessing over naming, structure, and clarity.</p>
+        <div class="about__intro" data-animate="fade-up">
+          <div class="about__text">
+            <p class="section__label">About</p>
+            <h2 class="section__title">Engineering with precision and purpose</h2>
+            <p class="section__subtitle">Backend engineer who cares about clean architecture, developer experience, and shipping software that works at scale.</p>
           </div>
-          <div class="about__maxim card stagger-item">
-            <h3 class="about__maxim-title">Ship early, iterate always</h3>
-            <p class="about__maxim-desc">Get a solid v1 out, gather feedback, iterate relentlessly.</p>
+          <div class="about__photo">
+            <img src="resources/hunar.jpg" alt="Hunar Kaur" loading="lazy">
           </div>
-          <div class="about__maxim card stagger-item">
-            <h3 class="about__maxim-title">Engineer for humans first</h3>
-            <p class="about__maxim-desc">Designing with the end user in mind. Developer experiences matter too.</p>
+        </div>
+        <div class="about__grid">
+          <div class="about__card" data-animate="fade-up" data-delay="0">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="about__card-icon">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3 class="about__card-title">Clean code advocate</h3>
+            <p class="about__card-desc">Code reads like prose. Obsessing over naming, structure, and clarity in every commit.</p>
           </div>
-          <div class="about__maxim card stagger-item">
-            <h3 class="about__maxim-title">Leave it better than you found it</h3>
-            <p class="about__maxim-desc">Every PR is an opportunity for incremental improvement.</p>
+          <div class="about__card" data-animate="fade-up" data-delay="80">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="about__card-icon">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+            </div>
+            <h3 class="about__card-title">Ship early, iterate always</h3>
+            <p class="about__card-desc">Get a solid v1 out, gather feedback, iterate relentlessly toward the ideal solution.</p>
+          </div>
+          <div class="about__card" data-animate="fade-up" data-delay="160">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="about__card-icon">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 class="about__card-title">Engineer for humans</h3>
+            <p class="about__card-desc">Designing with end users in mind. Developer experience matters just as much.</p>
+          </div>
+          <div class="about__card" data-animate="fade-up" data-delay="240">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="about__card-icon">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            </div>
+            <h3 class="about__card-title">Leave it better</h3>
+            <p class="about__card-desc">Every PR is an opportunity for incremental improvement to the codebase.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="section--dark" id="experience">
-      <div class="container">
-        <p class="section__overline reveal">Experience</p>
-        <h2 class="section__title reveal">Where I've Worked</h2>
-        <div class="timeline">
-          <div class="timeline__line">
-            <div class="timeline__progress"></div>
-          </div>
+    <!-- Wave to dark -->
+    <div class="wave-divider wave-divider--to-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,50 C180,90 360,10 540,50 C720,90 900,10 1080,50 C1260,90 1380,30 1440,50 L1440,100 L0,100 Z" fill="#1c1e54" fill-opacity="0.72"/></svg>
+    </div>
 
-          <div class="timeline__entry timeline__entry--right reveal--right">
-            <div class="timeline__dot"></div>
-            <h3 class="timeline__role">Software Engineer 1</h3>
-            <p class="timeline__meta">PayPal &middot; Jul 2024 &ndash; Present</p>
-            <p class="timeline__desc">Backend engineer for the Communications Hub, building scalable notification infrastructure serving 50M+ users across push, email, and in-app channels.</p>
-            <div class="timeline__tags">
+    <!-- Experience -->
+    <section class="section section--dark" id="experience">
+      <div class="container">
+        <div class="section__header" data-animate="fade-up">
+          <p class="section__label">Experience</p>
+          <h2 class="section__title">Where I've made an impact</h2>
+        </div>
+        <div class="exp__list">
+          <div class="exp__item" data-animate="fade-up" data-delay="0">
+            <div class="exp__dot"></div>
+            <span class="exp__date">Jul 2024 &ndash; Present</span>
+            <h3 class="exp__role">Software Engineer 1</h3>
+            <p class="exp__company">PayPal</p>
+            <p class="exp__desc">Backend engineer for the Communications Hub, building scalable notification infrastructure serving 50M+ users across push, email, and in-app channels.</p>
+            <div class="exp__tags">
               <span class="tag">Java</span>
               <span class="tag">Spring Boot</span>
               <span class="tag">REST APIs</span>
@@ -125,24 +186,26 @@
             </div>
           </div>
 
-          <div class="timeline__entry timeline__entry--left reveal--left">
-            <div class="timeline__dot"></div>
-            <h3 class="timeline__role">Software Engineer Intern</h3>
-            <p class="timeline__meta">PayPal &middot; May 2023 &ndash; Jul 2023</p>
-            <p class="timeline__desc">Reduced API latency through strategic caching layers, improving response times and system reliability for communication services.</p>
-            <div class="timeline__tags">
+          <div class="exp__item" data-animate="fade-up" data-delay="100">
+            <div class="exp__dot"></div>
+            <span class="exp__date">May 2023 &ndash; Jul 2023</span>
+            <h3 class="exp__role">Software Engineer Intern</h3>
+            <p class="exp__company">PayPal</p>
+            <p class="exp__desc">Reduced API latency through strategic caching layers, improving response times and system reliability for communication services.</p>
+            <div class="exp__tags">
               <span class="tag">Java</span>
               <span class="tag">Caching</span>
               <span class="tag">API Optimization</span>
             </div>
           </div>
 
-          <div class="timeline__entry timeline__entry--right reveal--right">
-            <div class="timeline__dot"></div>
-            <h3 class="timeline__role">UI Designer Intern</h3>
-            <p class="timeline__meta">ScrapUncle &middot; Jun 2022 &ndash; Aug 2022</p>
-            <p class="timeline__desc">Designed high-fidelity prototypes and visual assets, collaborating with product teams to improve user engagement and brand consistency.</p>
-            <div class="timeline__tags">
+          <div class="exp__item" data-animate="fade-up" data-delay="200">
+            <div class="exp__dot"></div>
+            <span class="exp__date">Jun 2022 &ndash; Aug 2022</span>
+            <h3 class="exp__role">UI Designer Intern</h3>
+            <p class="exp__company">ScrapUncle</p>
+            <p class="exp__desc">Designed high-fidelity prototypes and visual assets, collaborating with product teams to improve user engagement and brand consistency.</p>
+            <div class="exp__tags">
               <span class="tag">Figma</span>
               <span class="tag">Canva</span>
               <span class="tag">UI/UX</span>
@@ -151,185 +214,242 @@
         </div>
       </div>
     </section>
+
+    <!-- Wave from dark -->
+    <div class="wave-divider wave-divider--from-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L0,50 C180,10 360,90 540,50 C720,10 900,90 1080,50 C1260,10 1380,70 1440,50 L1440,0 Z" fill="#1c1e54" fill-opacity="0.72"/></svg>
+    </div>
 
     <!-- Projects -->
-    <section id="projects">
+    <section class="section" id="projects">
       <div class="container">
-        <p class="section__overline reveal">Projects</p>
-        <h2 class="section__title reveal">Things I've Built</h2>
+        <div class="section__header" data-animate="fade-up">
+          <p class="section__label">Projects</p>
+          <h2 class="section__title">Things I've built</h2>
+          <p class="section__subtitle">A selection of projects that showcase my engineering skills across backend systems, machine learning, and full-stack development.</p>
+        </div>
         <div class="projects__grid">
-
-          <div class="projects__card card stagger-item">
-            <h3 class="projects__name">PayPal Communications Hub</h3>
-            <p class="projects__year">2024</p>
-            <p class="projects__desc">Scalable notification infrastructure powering push, email, and in-app messaging for 50M+ users.</p>
-            <div class="projects__tags">
-              <span class="tag">Java</span>
-              <span class="tag">Spring Boot</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">Scalability</span>
+          <div class="project__card" data-animate="fade-up" data-delay="0">
+            <div class="project__card-inner">
+              <div class="card__glow" aria-hidden="true"></div>
+              <div class="project__card-illus" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M2 8c0-3.3 2.7-6 6-6"></path><path d="M22 8c0-3.3-2.7-6-6-6"></path></svg>
+              </div>
+              <div class="project__card-top">
+                <span class="project__year">2024</span>
+                <span class="project__badge">Internal</span>
+              </div>
+              <h3 class="project__name">PayPal Communications Hub</h3>
+              <p class="project__desc">Scalable notification infrastructure powering push, email, and in-app messaging for 50M+ users.</p>
+              <div class="project__tags">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">Scalability</span>
+              </div>
             </div>
-            <p class="projects__internal">Internal project &mdash; no public repository</p>
           </div>
 
-          <div class="projects__card card stagger-item">
-            <h3 class="projects__name">Dukh Bank</h3>
-            <p class="projects__year">2023</p>
-            <p class="projects__desc">A secure banking application with transaction management, user authentication, and database-backed persistence.</p>
-            <div class="projects__tags">
-              <span class="tag">Java</span>
-              <span class="tag">DBMS</span>
-              <span class="tag">Security</span>
-            </div>
-            <a href="https://github.com/HunarKaur25/Dukh_Bank" class="btn btn--outline btn--small projects__link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&rarr;</span></a>
+          <div class="project__card" data-animate="fade-up" data-delay="80">
+            <a href="https://github.com/HunarKaur25/Dukh_Bank" class="project__card-inner project__card-inner--link" target="_blank" rel="noopener noreferrer">
+              <div class="card__glow" aria-hidden="true"></div>
+              <div class="project__card-illus" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              </div>
+              <div class="project__card-top">
+                <span class="project__year">2023</span>
+                <svg aria-hidden="true" class="project__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+              <h3 class="project__name">Dukh Bank</h3>
+              <p class="project__desc">A secure banking application with transaction management, user authentication, and database-backed persistence.</p>
+              <div class="project__tags">
+                <span class="tag">Java</span>
+                <span class="tag">DBMS</span>
+                <span class="tag">Security</span>
+              </div>
+            </a>
           </div>
 
-          <div class="projects__card card stagger-item">
-            <h3 class="projects__name">Hybrid Entertainment Recommender</h3>
-            <p class="projects__year">2023</p>
-            <p class="projects__desc">A machine-learning recommender system combining collaborative and content-based filtering for personalized entertainment suggestions.</p>
-            <div class="projects__tags">
-              <span class="tag">Python</span>
-              <span class="tag">Jupyter</span>
-              <span class="tag">ML</span>
-            </div>
-            <a href="https://github.com/HunarKaur25/Hybrid-Entertainment-Recommender" class="btn btn--outline btn--small projects__link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&rarr;</span></a>
+          <div class="project__card" data-animate="fade-up" data-delay="160">
+            <a href="https://github.com/HunarKaur25/Hybrid-Entertainment-Recommender" class="project__card-inner project__card-inner--link" target="_blank" rel="noopener noreferrer">
+              <div class="card__glow" aria-hidden="true"></div>
+              <div class="project__card-illus" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path><line x1="9" y1="21" x2="15" y2="21"></line><line x1="10" y1="24" x2="14" y2="24"></line></svg>
+              </div>
+              <div class="project__card-top">
+                <span class="project__year">2023</span>
+                <svg aria-hidden="true" class="project__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+              <h3 class="project__name">Hybrid Entertainment Recommender</h3>
+              <p class="project__desc">ML recommender combining collaborative and content-based filtering for personalized entertainment suggestions.</p>
+              <div class="project__tags">
+                <span class="tag">Python</span>
+                <span class="tag">Jupyter</span>
+                <span class="tag">ML</span>
+              </div>
+            </a>
           </div>
 
-          <div class="projects__card card stagger-item">
-            <h3 class="projects__name">Course Similarity Evaluator</h3>
-            <p class="projects__year">2022</p>
-            <p class="projects__desc">An NLP tool that evaluates and scores similarity between university course descriptions using text analysis techniques.</p>
-            <div class="projects__tags">
-              <span class="tag">Python</span>
-              <span class="tag">NLP</span>
-              <span class="tag">Jupyter</span>
-            </div>
-            <a href="https://github.com/HunarKaur25/Course-Similarity-Evaluator" class="btn btn--outline btn--small projects__link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&rarr;</span></a>
+          <div class="project__card" data-animate="fade-up" data-delay="0">
+            <a href="https://github.com/HunarKaur25/Course-Similarity-Evaluator" class="project__card-inner project__card-inner--link" target="_blank" rel="noopener noreferrer">
+              <div class="card__glow" aria-hidden="true"></div>
+              <div class="project__card-illus" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line><line x1="11" y1="8" x2="11" y2="14"></line></svg>
+              </div>
+              <div class="project__card-top">
+                <span class="project__year">2022</span>
+                <svg aria-hidden="true" class="project__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+              <h3 class="project__name">Course Similarity Evaluator</h3>
+              <p class="project__desc">NLP tool that evaluates and scores similarity between university course descriptions using text analysis.</p>
+              <div class="project__tags">
+                <span class="tag">Python</span>
+                <span class="tag">NLP</span>
+                <span class="tag">Jupyter</span>
+              </div>
+            </a>
           </div>
 
-          <div class="projects__card card stagger-item">
-            <h3 class="projects__name">Assembler-Simulator</h3>
-            <p class="projects__year">2022</p>
-            <p class="projects__desc">A Python-based assembler and simulator for a custom instruction set architecture, supporting assembly, execution, and debugging.</p>
-            <div class="projects__tags">
-              <span class="tag">Python</span>
-              <span class="tag">Computer Architecture</span>
-            </div>
-            <a href="https://github.com/HunarKaur25/Assembler-Simulator" class="btn btn--outline btn--small projects__link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&rarr;</span></a>
+          <div class="project__card" data-animate="fade-up" data-delay="80">
+            <a href="https://github.com/HunarKaur25/Assembler-Simulator" class="project__card-inner project__card-inner--link" target="_blank" rel="noopener noreferrer">
+              <div class="card__glow" aria-hidden="true"></div>
+              <div class="project__card-illus" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+              </div>
+              <div class="project__card-top">
+                <span class="project__year">2022</span>
+                <svg aria-hidden="true" class="project__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+              <h3 class="project__name">Assembler-Simulator</h3>
+              <p class="project__desc">Python-based assembler and simulator for a custom instruction set architecture, supporting assembly, execution, and debugging.</p>
+              <div class="project__tags">
+                <span class="tag">Python</span>
+                <span class="tag">Computer Architecture</span>
+              </div>
+            </a>
           </div>
 
-          <div class="projects__card card stagger-item">
-            <h3 class="projects__name">Snakes and Ladders</h3>
-            <p class="projects__year">2021</p>
-            <p class="projects__desc">A classic Snakes and Ladders game built with object-oriented principles, featuring an interactive board and game logic.</p>
-            <div class="projects__tags">
-              <span class="tag">Java</span>
-              <span class="tag">OOP</span>
-              <span class="tag">Game Dev</span>
-            </div>
-            <a href="https://github.com/HunarKaur25/Snakes-and-Ladders" class="btn btn--outline btn--small projects__link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&rarr;</span></a>
+          <div class="project__card" data-animate="fade-up" data-delay="160">
+            <a href="https://github.com/HunarKaur25/Snakes-and-Ladders" class="project__card-inner project__card-inner--link" target="_blank" rel="noopener noreferrer">
+              <div class="card__glow" aria-hidden="true"></div>
+              <div class="project__card-illus" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="6" y2="12.01"></line><line x1="10" y1="12" x2="10" y2="12.01"></line><path d="M14 10l2 2-2 2"></path></svg>
+              </div>
+              <div class="project__card-top">
+                <span class="project__year">2021</span>
+                <svg aria-hidden="true" class="project__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+              <h3 class="project__name">Snakes and Ladders</h3>
+              <p class="project__desc">Classic game built with object-oriented principles, featuring an interactive board and game logic.</p>
+              <div class="project__tags">
+                <span class="tag">Java</span>
+                <span class="tag">OOP</span>
+                <span class="tag">Game Dev</span>
+              </div>
+            </a>
           </div>
-
         </div>
       </div>
     </section>
+
+    <!-- Wave to dark -->
+    <div class="wave-divider wave-divider--to-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,50 C240,90 480,10 720,50 C960,90 1200,10 1440,50 L1440,100 L0,100 Z" fill="#1c1e54" fill-opacity="0.72"/></svg>
+    </div>
 
     <!-- Skills -->
-    <section class="section--dark" id="skills">
+    <section class="section section--dark" id="skills">
       <div class="container">
-        <p class="section__overline reveal">Skills</p>
-        <h2 class="section__title reveal">Technologies &amp; Tools</h2>
+        <div class="section__header" data-animate="fade-up">
+          <p class="section__label">Skills</p>
+          <h2 class="section__title">Technologies & tools</h2>
+        </div>
         <div class="skills__grid">
-          <div class="skills__group stagger-item">
+          <div class="skills__group" data-animate="fade-up" data-delay="0">
             <h3 class="skills__category">Programming</h3>
-            <div class="skills__pills">
-              <span class="tag">Java</span>
-              <span class="tag">Python</span>
+            <div class="skills__items">
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Java</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Python</div>
             </div>
           </div>
-          <div class="skills__group stagger-item">
+          <div class="skills__group" data-animate="fade-up" data-delay="80">
             <h3 class="skills__category">Backend</h3>
-            <div class="skills__pills">
-              <span class="tag">Spring Boot</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">System Caching</span>
-              <span class="tag">Low-Latency API Optimization</span>
-              <span class="tag">Scalability</span>
+            <div class="skills__items">
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Spring Boot</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>REST APIs</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>System Caching</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>API Optimization</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Scalability</div>
             </div>
           </div>
-          <div class="skills__group stagger-item">
+          <div class="skills__group" data-animate="fade-up" data-delay="160">
             <h3 class="skills__category">Data Science</h3>
-            <div class="skills__pills">
-              <span class="tag">Jupyter</span>
-              <span class="tag">Recommender Systems</span>
+            <div class="skills__items">
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Jupyter</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Recommender Systems</div>
             </div>
           </div>
-          <div class="skills__group stagger-item">
+          <div class="skills__group" data-animate="fade-up" data-delay="240">
             <h3 class="skills__category">Design</h3>
-            <div class="skills__pills">
-              <span class="tag">Figma</span>
-              <span class="tag">Canva</span>
-              <span class="tag">High-Fidelity Prototyping</span>
-              <span class="tag">UI/UX</span>
+            <div class="skills__items">
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Figma</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Canva</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>Prototyping</div>
+              <div class="skill__pill"><span class="skill__pill-dot"></span>UI/UX</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <p class="section__overline reveal">Contact</p>
-        <h2 class="section__title reveal">Let's Connect</h2>
-        <div class="contact__inner">
-          <form class="contact__form reveal--left" id="contactForm" novalidate>
-            <div class="contact__group">
-              <label for="contactName" class="contact__label">Name</label>
-              <input type="text" id="contactName" name="name" class="contact__input" required aria-describedby="contactNameError">
-              <p class="contact__error" id="contactNameError" aria-live="polite"></p>
-            </div>
-            <div class="contact__group">
-              <label for="contactEmail" class="contact__label">Email</label>
-              <input type="email" id="contactEmail" name="email" class="contact__input" required aria-describedby="contactEmailError">
-              <p class="contact__error" id="contactEmailError" aria-live="polite"></p>
-            </div>
-            <div class="contact__group">
-              <label for="contactMessage" class="contact__label">Message</label>
-              <textarea id="contactMessage" name="message" class="contact__input contact__textarea" required aria-describedby="contactMessageError"></textarea>
-              <p class="contact__error" id="contactMessageError" aria-live="polite"></p>
-            </div>
-            <button type="submit" class="btn btn--primary">Send Message</button>
-            <p class="contact__status" id="contactStatus" aria-live="polite"></p>
-          </form>
+    <!-- Wave from dark -->
+    <div class="wave-divider wave-divider--from-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,0 L0,50 C240,10 480,90 720,50 C960,10 1200,90 1440,50 L1440,0 Z" fill="#1c1e54" fill-opacity="0.72"/></svg>
+    </div>
 
-          <div class="contact__info reveal--right">
-            <h3 class="contact__info-title reveal">Get in touch</h3>
-            <p class="contact__info-text reveal">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology. Feel free to reach out!</p>
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact__layout">
+          <div class="contact__left" data-animate="fade-up">
+            <p class="section__label">Contact</p>
+            <h2 class="section__title">Let's build something together</h2>
+            <p class="contact__text">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.</p>
             <div class="contact__links">
               <a href="mailto:hunarkaur25@gmail.com" class="contact__link-item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="M22 7l-10 7L2 7"></path>
-                </svg>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 7L2 7"></path></svg>
                 hunarkaur25@gmail.com
               </a>
               <a href="https://www.linkedin.com/in/hunar-kaur-229067242/" class="contact__link-item" target="_blank" rel="noopener noreferrer">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 LinkedIn
               </a>
               <a href="https://github.com/HunarKaur25" class="contact__link-item" target="_blank" rel="noopener noreferrer">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 GitHub
               </a>
             </div>
+          </div>
+          <div class="contact__right" data-animate="fade-up" data-delay="100">
+            <form class="contact__form" id="contactForm" novalidate>
+              <div class="contact__group">
+                <label for="contactName" class="contact__label">Name</label>
+                <input type="text" id="contactName" name="name" class="contact__input" required placeholder="Your name" aria-describedby="contactNameError">
+                <p class="contact__error" id="contactNameError" aria-live="polite"></p>
+              </div>
+              <div class="contact__group">
+                <label for="contactEmail" class="contact__label">Email</label>
+                <input type="email" id="contactEmail" name="email" class="contact__input" required placeholder="you@example.com" aria-describedby="contactEmailError">
+                <p class="contact__error" id="contactEmailError" aria-live="polite"></p>
+              </div>
+              <div class="contact__group">
+                <label for="contactMessage" class="contact__label">Message</label>
+                <textarea id="contactMessage" name="message" class="contact__input contact__textarea" required placeholder="Tell me about your project..." aria-describedby="contactMessageError"></textarea>
+                <p class="contact__error" id="contactMessageError" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">Send message <span class="btn__arrow">&rarr;</span></button>
+              <p class="contact__status" id="contactStatus" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
@@ -341,32 +461,28 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
-        <p class="footer__text">Designed &amp; built by Hunar Kaur</p>
+        <div class="footer__left">
+          <span class="footer__logo">Hunar Kaur</span>
+          <p class="footer__tagline">Software Engineer</p>
+        </div>
         <div class="footer__links">
           <a href="https://github.com/HunarKaur25" class="footer__link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-            </svg>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
           </a>
           <a href="https://www.linkedin.com/in/hunar-kaur-229067242/" class="footer__link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
           </a>
           <a href="mailto:hunarkaur25@gmail.com" class="footer__link" aria-label="Email">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="M22 7l-10 7L2 7"></path>
-            </svg>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 7L2 7"></path></svg>
           </a>
         </div>
-        <p class="footer__copyright">&copy; 2026 Hunar Kaur. All rights reserved.</p>
+        <p class="footer__copy">&copy; 2026 Hunar Kaur</p>
       </div>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
 </body>
 </html>
