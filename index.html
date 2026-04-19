@@ -12,16 +12,14 @@
 
   <!-- Navigation -->
   <header class="nav" id="nav">
-    <div class="nav__inner">
+    <div class="nav__inner container">
       <a href="#hero" class="nav__logo">Hunar Kaur</a>
 
-      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span class="nav__hamburger"></span>
-        <span class="nav__hamburger"></span>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
         <span class="nav__hamburger"></span>
       </button>
 
-      <nav class="nav__menu" id="navMenu">
+      <nav class="nav__menu" aria-label="Main navigation">
         <ul class="nav__list">
           <li><a href="#hero" class="nav__link nav__link--active">Home</a></li>
           <li><a href="#about" class="nav__link">About</a></li>
@@ -30,23 +28,24 @@
           <li><a href="#skills" class="nav__link">Skills</a></li>
           <li><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
-        <button class="nav__theme-toggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
       </nav>
+
+      <button class="nav__theme-toggle" aria-label="Toggle dark mode">
+        <svg class="nav__theme-icon nav__theme-icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="nav__theme-icon nav__theme-icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -58,7 +57,7 @@
       <div class="container">
         <div class="hero__inner">
           <div class="hero__content">
-            <h1><span class="hero__name-text">Hunar Kaur</span></h1>
+            <h1 class="hero__name" aria-label="Hunar Kaur"><span class="hero__name-text">Hunar Kaur</span></h1>
             <p class="hero__subtitle">
               <span class="hero__typewriter"></span><span class="hero__cursor">|</span>
             </p>
@@ -302,7 +301,7 @@
               <p class="contact__error" id="contactMessageError" aria-live="polite"></p>
             </div>
             <button type="submit" class="btn btn--primary">Send Message</button>
-            <p class="contact__status" aria-live="polite"></p>
+            <p class="contact__status" id="contactStatus" aria-live="polite"></p>
           </form>
 
           <div class="contact__info reveal--right">
@@ -316,7 +315,7 @@
                 </svg>
                 hunarkaur25@gmail.com
               </a>
-              <a href="https://linkedin.com/in/hunar-kaur" class="contact__link-item" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/hunar-kaur-229067242/" class="contact__link-item" target="_blank" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                   <rect x="2" y="9" width="4" height="12"></rect>
@@ -349,7 +348,7 @@
               <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
             </svg>
           </a>
-          <a href="https://linkedin.com/in/hunar-kaur" class="footer__link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/hunar-kaur-229067242/" class="footer__link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
               <rect x="2" y="9" width="4" height="12"></rect>
