@@ -3,7 +3,15 @@ const nodemailer = require('nodemailer');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.static('.'));
+app.use(express.static('.', {
+  dotfiles: 'deny',
+  index: 'index.html',
+  setHeaders: (res, path) => {
+    if (path.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+}));
 app.use(express.json());
 
 // Rate limiting (simple in-memory)
