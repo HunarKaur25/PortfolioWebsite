@@ -1,0 +1,9 @@
+[   14385ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://www.google.com'). @ https://www.youtube.com/s/player/218d9d92/www-widgetapi.vflset/www-widgetapi.js:209
+[   14632ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://www.google.com'). @ https://www.youtube.com/s/player/218d9d92/www-widgetapi.vflset/www-widgetapi.js:209
+[   14883ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://www.google.com'). @ https://www.youtube.com/s/player/218d9d92/www-widgetapi.vflset/www-widgetapi.js:209
+[   15132ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://www.google.com'). @ https://www.youtube.com/s/player/218d9d92/www-widgetapi.vflset/www-widgetapi.js:209
+[   30833ms] [WARNING] [GSI_LOGGER]: google.accounts.id.initialize() is called multiple times. This could cause unexpected behavior and only the last initialized instance will be used. @ https://accounts.google.com/gsi/client:84
+[   31145ms] [ERROR] Not signed in with the identity provider. @ https://x.com/theo/status/2029407186364055566:0
+[   31150ms] [ERROR] [GSI_LOGGER]: FedCM get() rejects with AbortError: signal is aborted without reason @ https://accounts.google.com/gsi/client:85
+[   31150ms] [ERROR] Not signed in with the identity provider. @ https://x.com/theo/status/2029407186364055566:0
+[   43161ms] [ERROR] [GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token. @ https://accounts.google.com/gsi/client:85

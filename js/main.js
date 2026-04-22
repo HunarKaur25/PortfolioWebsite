@@ -1,27 +1,27 @@
-/* ============================================================
-   main.js — Stripe-inspired interactive portfolio
-   ============================================================ */
+/* ===== Y2K Portfolio — Interactions ===== */
 
-/* ---------- Theme Toggle ---------- */
-function initTheme() {
-  const toggle = document.getElementById('themeToggle');
-  const html = document.documentElement;
+/* ---------- Custom Cursor ---------- */
+function initCursor() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
 
-  const saved = localStorage.getItem('theme');
-  if (saved) {
-    html.setAttribute('data-theme', saved);
-  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    html.setAttribute('data-theme', 'dark');
-  }
+  const cursor = document.querySelector('.custom-cursor');
+  if (!cursor) return;
 
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-    });
-  }
+  cursor.classList.add('custom-cursor--active');
+  let cx = -100, cy = -100;
+
+  document.addEventListener('mousemove', (e) => {
+    cx = e.clientX;
+    cy = e.clientY;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+  });
+
+  const hovers = document.querySelectorAll('a, button, .skill-chip, .project-card, .btn, .nav__link, .tile');
+  hovers.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('custom-cursor--hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('custom-cursor--hover'));
+  });
 }
 
 /* ---------- Mobile Nav ---------- */
@@ -48,24 +48,33 @@ function initMobileNav() {
   });
 }
 
-/* ---------- Nav Scroll ---------- */
-function initNavScroll() {
-  const nav = document.getElementById('nav');
-  if (!nav) return;
+/* ---------- Scroll Animations (tile reveal) ---------- */
+function initScrollAnimations() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const elements = document.querySelectorAll('[data-animate]');
+  if (!elements.length) return;
 
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        nav.classList.toggle('nav--scrolled', window.scrollY > 50);
-        ticking = false;
+  if (reduced) {
+    elements.forEach(el => el.classList.add('animated'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+          observer.unobserve(entry.target);
+        }
       });
-      ticking = true;
-    }
-  }, { passive: true });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  elements.forEach(el => observer.observe(el));
 }
 
-/* ---------- Active Nav ---------- */
+/* ---------- Active Nav Highlighting ---------- */
 function initActiveNav() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav__link');
@@ -77,203 +86,27 @@ function initActiveNav() {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach(link => {
-            link.classList.toggle('nav__link--active', link.getAttribute('href') === `#${id}`);
+            link.classList.toggle('nav__link--active', link.getAttribute('href') === '#' + id);
           });
         }
       });
     },
-    { threshold: 0.3, rootMargin: '-64px 0px -50% 0px' }
+    { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' }
   );
 
   sections.forEach(s => observer.observe(s));
-}
-
-/* ---------- Scroll Animations ---------- */
-function initScrollAnimations() {
-  const elements = document.querySelectorAll('[data-animate]');
-  if (!elements.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const delay = parseInt(entry.target.dataset.delay || '0');
-          setTimeout(() => {
-            entry.target.classList.add('animated');
-          }, delay);
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-  );
-
-  elements.forEach(el => observer.observe(el));
-}
-
-/* ---------- Terminal Typing Effect ---------- */
-function initTerminal() {
-  const textEl = document.getElementById('terminal-text');
-  const outputEl = document.getElementById('terminal-output');
-  if (!textEl || !outputEl) return;
-
-  const commands = [
-    {
-      cmd: 'hunar --about',
-      output: [
-        '<span class="t-info">Name:</span> <span class="t-highlight">Hunar Kaur</span>',
-        '<span class="t-info">Role:</span> <span class="t-highlight">Software Engineer @ PayPal</span>',
-        '<span class="t-info">Education:</span> <span class="t-highlight">IIIT Delhi</span>',
-        '<span class="t-info">Focus:</span> <span class="t-highlight">Backend Systems, Scale, Clean Code</span>',
-        '<span class="t-success">Ready to collaborate.</span>',
-      ]
-    },
-    {
-      cmd: 'hunar --stats',
-      output: [
-        '<span class="t-info">Users served:</span>  <span class="t-highlight">50,000,000+</span>',
-        '<span class="t-info">Channels:</span>      <span class="t-highlight">Push, Email, In-App</span>',
-        '<span class="t-info">Stack:</span>         <span class="t-highlight">Java, Spring Boot, REST</span>',
-        '<span class="t-success">All systems operational.</span>',
-      ]
-    }
-  ];
-
-  let cmdIndex = 0;
-
-  function typeCommand(cmd, callback) {
-    let i = 0;
-    textEl.textContent = '';
-    outputEl.innerHTML = '';
-
-    function tick() {
-      if (i < cmd.length) {
-        textEl.textContent += cmd[i];
-        i++;
-        setTimeout(tick, 40 + Math.random() * 30);
-      } else {
-        callback();
-      }
-    }
-    tick();
-  }
-
-  function showOutput(lines, callback) {
-    let i = 0;
-    function nextLine() {
-      if (i < lines.length) {
-        const div = document.createElement('div');
-        div.innerHTML = lines[i];
-        div.style.opacity = '0';
-        div.style.transform = 'translateX(-5px)';
-        outputEl.appendChild(div);
-
-        requestAnimationFrame(() => {
-          div.style.transition = 'opacity 0.3s, transform 0.3s';
-          div.style.opacity = '1';
-          div.style.transform = 'translateX(0)';
-        });
-
-        i++;
-        setTimeout(nextLine, 120);
-      } else {
-        callback();
-      }
-    }
-    nextLine();
-  }
-
-  function runSequence() {
-    const { cmd, output } = commands[cmdIndex % commands.length];
-    typeCommand(cmd, () => {
-      setTimeout(() => {
-        showOutput(output, () => {
-          cmdIndex++;
-          setTimeout(runSequence, 3000);
-        });
-      }, 300);
-    });
-  }
-
-  setTimeout(runSequence, 800);
-}
-
-/* ---------- Interactive Card Tilt ---------- */
-function initCardTilt() {
-  const cards = document.querySelectorAll('.project__card-inner');
-
-  cards.forEach(card => {
-    let tiltRaf;
-    card.addEventListener('mousemove', (e) => {
-      if (tiltRaf) return;
-      tiltRaf = requestAnimationFrame(() => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `translateY(-4px) perspective(800px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
-        tiltRaf = null;
-      });
-    });
-
-    card.addEventListener('mouseleave', () => {
-      if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = null; }
-      card.style.transform = '';
-    });
-  });
-}
-
-/* ---------- Hero Card Parallax ---------- */
-function initHeroParallax() {
-  const card = document.querySelector('.hero__card');
-  const hero = document.querySelector('.hero');
-  if (!card || !hero) return;
-
-  let heroRaf;
-  hero.addEventListener('mousemove', (e) => {
-    if (heroRaf) return;
-    heroRaf = requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1000px) rotateY(${x * -6}deg) rotateX(${y * 4}deg)`;
-      heroRaf = null;
-    });
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(1000px) rotateY(-2deg) rotateX(1deg)';
-  });
-}
-
-/* ---------- Card Glow (mouse-following) ---------- */
-function initCardGlow() {
-  const cards = document.querySelectorAll('.project__card-inner, .about__card');
-
-  cards.forEach(card => {
-    let glowRaf;
-    card.addEventListener('mousemove', (e) => {
-      if (glowRaf) return;
-      glowRaf = requestAnimationFrame(() => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--glow-x', `${x}px`);
-        card.style.setProperty('--glow-y', `${y}px`);
-        glowRaf = null;
-      });
-    });
-  });
 }
 
 /* ---------- Smooth Anchor Scrolling ---------- */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const href = anchor.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        const navHeight = document.querySelector('.nav').offsetHeight;
-        const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - 100;
         window.scrollTo({ top, behavior: 'smooth' });
       }
     });
@@ -288,10 +121,6 @@ function initContactForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    form.querySelectorAll('.contact__error').forEach(el => { el.textContent = ''; });
-    form.querySelectorAll('.contact__input--invalid').forEach(el => {
-      el.classList.remove('contact__input--invalid');
-    });
     const status = document.getElementById('contactStatus');
     if (status) { status.textContent = ''; status.className = 'contact__status'; }
 
@@ -305,37 +134,19 @@ function initContactForm() {
     let valid = true;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!nameVal) {
-      const err = document.getElementById('contactNameError');
-      if (err) err.textContent = 'Name is required';
-      if (name) name.classList.add('contact__input--invalid');
-      valid = false;
-    }
-    if (!emailVal) {
-      const err = document.getElementById('contactEmailError');
-      if (err) err.textContent = 'Email is required';
-      if (email) email.classList.add('contact__input--invalid');
-      valid = false;
-    } else if (!emailRegex.test(emailVal)) {
-      const err = document.getElementById('contactEmailError');
-      if (err) err.textContent = 'Please enter a valid email';
-      if (email) email.classList.add('contact__input--invalid');
-      valid = false;
-    }
-    if (!messageVal) {
-      const err = document.getElementById('contactMessageError');
-      if (err) err.textContent = 'Message is required';
-      if (message) message.classList.add('contact__input--invalid');
-      valid = false;
-    }
+    if (!nameVal) { valid = false; if (name) name.style.borderColor = '#dc2626'; }
+    else if (name) { name.style.borderColor = ''; }
+
+    if (!emailVal || !emailRegex.test(emailVal)) { valid = false; if (email) email.style.borderColor = '#dc2626'; }
+    else if (email) { email.style.borderColor = ''; }
+
+    if (!messageVal) { valid = false; if (message) message.style.borderColor = '#dc2626'; }
+    else if (message) { message.style.borderColor = ''; }
 
     if (!valid) return;
 
     const submitBtn = form.querySelector('[type="submit"]');
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Sending... <span class="btn__arrow">&rarr;</span>';
-    }
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'SENDING...'; }
 
     try {
       const res = await fetch('/api/contact', {
@@ -346,42 +157,25 @@ function initContactForm() {
       const data = await res.json();
 
       if (res.ok) {
-        if (status) {
-          status.textContent = 'Message sent successfully!';
-          status.classList.add('contact__status--success');
-        }
+        if (status) { status.textContent = 'Message sent!'; status.classList.add('contact__status--success'); }
         form.reset();
       } else {
-        if (status) {
-          status.textContent = data.error || 'Something went wrong. Please try again.';
-          status.classList.add('contact__status--error');
-        }
+        if (status) { status.textContent = data.error || 'Something went wrong.'; status.classList.add('contact__status--error'); }
       }
     } catch {
-      if (status) {
-        status.textContent = 'Network error. Please try again.';
-        status.classList.add('contact__status--error');
-      }
+      if (status) { status.textContent = 'Network error. Try again.'; status.classList.add('contact__status--error'); }
     } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Send message <span class="btn__arrow">&rarr;</span>';
-      }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'SEND MESSAGE'; }
     }
   });
 }
 
 /* ---------- Init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
+  initCursor();
   initMobileNav();
-  initNavScroll();
-  initActiveNav();
   initScrollAnimations();
-  initTerminal();
-  initCardTilt();
-  initHeroParallax();
+  initActiveNav();
   initSmoothScroll();
   initContactForm();
-  initCardGlow();
 });
